@@ -185,7 +185,7 @@ int createBOB(BOB_PTR bob, // the bob to create
   // now create each surface
   for (index = 0; index < bob->num_frames; index++) {
     // set to access caps, width, and height
-    memset( & ddsd, 0, sizeof(ddsd));
+    memset(&ddsd, 0, sizeof(ddsd));
     ddsd.dwSize = sizeof(ddsd);
     ddsd.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
 
@@ -196,7 +196,7 @@ int createBOB(BOB_PTR bob, // the bob to create
     ddsd.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | mem_flags;
 
     // create the surfaces, return failure if problem
-    if (FAILED(lpdd->CreateSurface( & ddsd, & (bob->images[index]), NULL)))
+    if (FAILED(lpdd->CreateSurface(&ddsd,&(bob->images[index]), NULL)))
       return (0);
 
     // set color key to default color 000
@@ -209,7 +209,7 @@ int createBOB(BOB_PTR bob, // the bob to create
     color_key.dwColorSpaceHighValue = color_key_value;
 
     // now set the color key for source blitting
-    (bob->images[index])->SetColorKey(DDCKEY_SRCBLT, & color_key);
+    (bob->images[index])->SetColorKey(DDCKEY_SRCBLT,&color_key);
 
   }
 
@@ -303,7 +303,7 @@ int drawBOB(BOB_PTR bob, // bob to draw
   source_rect.bottom = bob->height;
 
   // blt to destination surface
-  if (FAILED(dest->Blt( & dest_rect, bob->images[bob->curr_frame], &
+  if (FAILED(dest->Blt(&dest_rect, bob->images[bob->curr_frame], &
       source_rect, (DDBLT_WAIT | DDBLT_KEYSRC),
       NULL)))
     return (0);
@@ -340,7 +340,7 @@ int drawScaledBOB(BOB_PTR bob, int swidth, int sheight, // bob and new dimension
   source_rect.bottom = bob->height;
 
   // blt to destination surface
-  if (FAILED(dest->Blt( & dest_rect, bob->images[bob->curr_frame], &
+  if (FAILED(dest->Blt(&dest_rect, bob->images[bob->curr_frame], &
       source_rect, (DDBLT_WAIT | DDBLT_KEYSRC),
       NULL)))
     return (0);
@@ -378,7 +378,7 @@ int drawBOB16(BOB_PTR bob, // bob to draw
   source_rect.bottom = bob->height;
 
   // blt to destination surface
-  if (FAILED(dest->Blt( & dest_rect, bob->images[bob->curr_frame], &
+  if (FAILED(dest->Blt(&dest_rect, bob->images[bob->curr_frame], &
       source_rect, (DDBLT_WAIT | DDBLT_KEYSRC),
       NULL)))
     return (0);
@@ -415,7 +415,7 @@ int drawScaledBOB16(BOB_PTR bob, int swidth, int sheight, // bob and new dimensi
   source_rect.bottom = bob->height;
 
   // blt to destination surface
-  if (FAILED(dest->Blt( & dest_rect, bob->images[bob->curr_frame], &
+  if (FAILED(dest->Blt(&dest_rect, bob->images[bob->curr_frame], &
       source_rect, (DDBLT_WAIT | DDBLT_KEYSRC),
       NULL)))
     return (0);
@@ -812,7 +812,7 @@ int DirectDrawInit(int width, int height, int bpp, int windowed) {
   int index; // looping variable
 
   // create IDirectDraw interface 7.0 object and test for error
-  if (FAILED(DirectDrawCreateEx(NULL, (void ** ) & lpdd, IID_IDirectDraw7, NULL)))
+  if (FAILED(DirectDrawCreateEx(NULL, (void ** ) &lpdd, IID_IDirectDraw7, NULL)))
     return (0);
 
   // based on windowed or fullscreen set coorperation level
@@ -839,7 +839,7 @@ int DirectDrawInit(int width, int height, int bpp, int windowed) {
   screenWindowed = windowed;
 
   // Create the primary surface
-  memset( & ddsd, 0, sizeof(ddsd));
+  memset( &ddsd, 0, sizeof(ddsd));
   ddsd.dwSize = sizeof(ddsd);
 
   // we need to let dd know that we want a complex
@@ -863,7 +863,7 @@ int DirectDrawInit(int width, int height, int bpp, int windowed) {
   }
 
   // create the primary surface
-  lpdd->CreateSurface( & ddsd, & lpddsprimary, NULL);
+  lpdd->CreateSurface( &ddsd, &lpddsprimary, NULL);
 
   // get the pixel format of the primary surface
   DDPIXELFORMAT ddpf; // used to get pixel format
@@ -872,7 +872,7 @@ int DirectDrawInit(int width, int height, int bpp, int windowed) {
   DDRAW_INIT_STRUCT(ddpf);
 
   // query the format from primary surface
-  lpddsprimary->GetPixelFormat( & ddpf);
+  lpddsprimary->GetPixelFormat( &ddpf);
 
   // based on masks determine if system is 5.6.5 or 5.5.5
   //RGB Masks for 5.6.5 mode
@@ -907,7 +907,7 @@ int DirectDrawInit(int width, int height, int bpp, int windowed) {
     // query for the backbuffer i.e the secondary surface
     ddscaps.dwCaps = DDSCAPS_BACKBUFFER;
 
-    if (FAILED(lpddsprimary->GetAttachedSurface( & ddscaps, & lpddsback)))
+    if (FAILED(lpddsprimary->GetAttachedSurface( &ddscaps, &lpddsback)))
       return (0);
   } else {
     // must be windowed, so create a double buffer that will be blitted
@@ -934,13 +934,13 @@ int DirectDrawInit(int width, int height, int bpp, int windowed) {
 
       // now create the palette object, but disable access to all 256 entries
       if (FAILED(lpdd->CreatePalette(DDPCAPS_8BIT | DDPCAPS_INITIALIZE,
-          palette, & lpddpal, NULL)))
+          palette, &lpddpal, NULL)))
         return (0);
     } else {
       // in fullscreen mode, so simple create the palette with the default palette
       // and fill in all 256 entries
       if (FAILED(lpdd->CreatePalette(DDPCAPS_8BIT | DDPCAPS_INITIALIZE | DDPCAPS_ALLOW256,
-          palette, & lpddpal, NULL)))
+          palette, &lpddpal, NULL)))
         return (0);
     }
 
@@ -972,12 +972,12 @@ int DirectDrawInit(int width, int height, int bpp, int windowed) {
     screenWidth,
     screenHeight
   };
-  lpddclipper = attachClipper(lpddsback, 1, & screen_rect);
+  lpddclipper = attachClipper(lpddsback, 1, &screen_rect);
 
   // set up windowed mode clipper
   if (screenWindowed) {
     // set windowed clipper
-    if (FAILED(lpdd->CreateClipper(0, & lpddclipperwin, NULL)))
+    if (FAILED(lpdd->CreateClipper(0, &lpddclipperwin, NULL)))
       return (0);
 
     if (FAILED(lpddclipperwin->SetHWnd(0, mainWindowHandle)))
@@ -1033,7 +1033,7 @@ LPDIRECTDRAWCLIPPER attachClipper(LPDIRECTDRAWSURFACE7 lpdds,
   // the header and clip list
 
   // first create the direct draw clipper
-  if (FAILED(lpdd->CreateClipper(0, & lpddclipper, NULL)))
+  if (FAILED(lpdd->CreateClipper(0, &lpddclipper, NULL)))
     return (NULL);
 
   // now create the clip list from the sent data
@@ -1103,7 +1103,7 @@ LPDIRECTDRAWSURFACE7 createSurface(int width,
   LPDIRECTDRAWSURFACE7 lpdds; // temporary surface
 
   // set to access caps, width, and height
-  memset( & ddsd, 0, sizeof(ddsd));
+  memset( &ddsd, 0, sizeof(ddsd));
   ddsd.dwSize = sizeof(ddsd);
   ddsd.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
 
@@ -1115,7 +1115,7 @@ LPDIRECTDRAWSURFACE7 createSurface(int width,
   ddsd.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | mem_flags;
 
   // create the surface
-  if (FAILED(lpdd->CreateSurface( & ddsd, & lpdds, NULL)))
+  if (FAILED(lpdd->CreateSurface( &ddsd, &lpdds, NULL)))
     return (NULL);
 
   // set color key to default color 000
@@ -1128,7 +1128,7 @@ LPDIRECTDRAWSURFACE7 createSurface(int width,
   color_key.dwColorSpaceHighValue = color_key_value;
 
   // now set the color key for source blitting
-  lpdds->SetColorKey(DDCKEY_SRCBLT, & color_key);
+  lpdds->SetColorKey(DDCKEY_SRCBLT, &color_key);
 
   // return surface
   return (lpdds);
@@ -1148,7 +1148,7 @@ int flipSurface(void) {
     RECT dest_rect; // used to compute destination rectangle
 
     // get the window's rectangle in screen coordinates
-    GetWindowRect(mainWindowHandle, & dest_rect);
+    GetWindowRect(mainWindowHandle, &dest_rect);
 
     // compute the destination rectangle
     dest_rect.left += windowClientx0;
@@ -1160,7 +1160,7 @@ int flipSurface(void) {
     // clip the screen coords
 
     // blit the entire back surface to the primary
-    if (FAILED(lpddsprimary->Blt( & dest_rect, lpddsback, NULL, DDBLT_WAIT, NULL)))
+    if (FAILED(lpddsprimary->Blt( &dest_rect, lpddsback, NULL, DDBLT_WAIT, NULL)))
       return (0);
   }
 
@@ -1204,7 +1204,7 @@ UCHAR * lockSurface(LPDIRECTDRAWSURFACE7 lpdds, int * lpitch) {
 
   // lock the surface
   DDRAW_INIT_STRUCT(ddsd);
-  lpdds->Lock(NULL, & ddsd, DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR, NULL);
+  lpdds->Lock(NULL, &ddsd, DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR, NULL);
 
   // set the memory pitch
   if (lpitch)
@@ -1241,7 +1241,7 @@ UCHAR * lockPrimarySurface(void) {
 
   // lock the primary surface
   DDRAW_INIT_STRUCT(ddsd);
-  lpddsprimary->Lock(NULL, & ddsd, DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR, NULL);
+  lpddsprimary->Lock(NULL, &ddsd, DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR, NULL);
 
   // set globals
   primaryBuffer = (UCHAR * ) ddsd.lpSurface;
@@ -1280,7 +1280,7 @@ UCHAR * lockBackSurface(void) {
 
   // lock the primary surface
   DDRAW_INIT_STRUCT(ddsd);
-  lpddsback->Lock(NULL, & ddsd, DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR, NULL);
+  lpddsback->Lock(NULL, &ddsd, DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR, NULL);
 
   // set globals
   backBuffer = (UCHAR * ) ddsd.lpSurface;
@@ -1371,7 +1371,7 @@ int drawClipLine(int x0, int y0, int x1, int y1, int color,
   return (1);
 }
 
-int clipLine(int & x1, int & y1, int & x2, int & y2) {
+int clipLine(int &x1, int &y1, int &x2, int &y2) {
   // this function clips the sent line using the globally defined clipping
   // region
 
@@ -1883,7 +1883,7 @@ int drawRectangle(int x1, int y1, int x2, int y2, int color,
   fill_area.right = x2;
 
   // ready to blt to surface, in this case blt to primary
-  lpdds->Blt( & fill_area, // ptr to dest rectangle
+  lpdds->Blt( &fill_area, // ptr to dest rectangle
     NULL, // ptr to source surface, NA
     NULL, // ptr to source rectangle, NA
     DDBLT_COLORFILL | DDBLT_WAIT, // fill and wait
@@ -1899,7 +1899,7 @@ int setPaletteEntry(int color_index, LPPALETTEENTRY color) {
   lpddpal->SetEntries(0, color_index, 1, color);
 
   // set data in shadow palette
-  memcpy( & palette[color_index], color, sizeof(PALETTEENTRY));
+  memcpy( &palette[color_index], color, sizeof(PALETTEENTRY));
 
   return (1);
 }
@@ -1909,7 +1909,7 @@ int getPaletteEntry(int color_index, LPPALETTEENTRY color) {
   // palette
 
   // copy data out from shadow palette
-  memcpy(color, & palette[color_index], sizeof(PALETTEENTRY));
+  memcpy(color, &palette[color_index], sizeof(PALETTEENTRY));
 
   return (1);
 }
@@ -1927,7 +1927,7 @@ int loadPaletteEntryFromFile(char * filename, LPPALETTEENTRY palette) {
   // read in all 256 colors RGBF
   for (int index = 0; index < MAX_COLORS_PALETTE; index++) {
     // read the next entry in
-    fscanf(fp_file, "%d %d %d %d", & palette[index].peRed, &
+    fscanf(fp_file, "%d %d %d %d", &palette[index].peRed, &
       palette[index].peGreen, &
       palette[index].peBlue, &
       palette[index].peFlags);
@@ -1998,7 +1998,7 @@ int rotateColors(int start_index, int end_index) {
   lpddpal->SetEntries(0, start_index + 1, colors - 1, work_pal);
 
   // fix up the last color
-  lpddpal->SetEntries(0, start_index, 1, & work_pal[colors - 1]);
+  lpddpal->SetEntries(0, start_index, 1, &work_pal[colors - 1]);
 
   // update shadow palette
   lpddpal->GetEntries(0, 0, MAX_COLORS_PALETTE, palette);
@@ -2039,7 +2039,7 @@ int blinkColors(int command, BLINKER_PTR new_light, int id) {
         lights[index].state = -1; // off
 
         // update palette entry
-        lpddpal->SetEntries(0, lights[index].color_index, 1, & lights[index].off_color);
+        lpddpal->SetEntries(0, lights[index].color_index, 1, &lights[index].off_color);
 
         // return id to caller
         return (index);
@@ -2056,7 +2056,7 @@ int blinkColors(int command, BLINKER_PTR new_light, int id) {
     // delete the light sent in id
     if (lights[id].state != 0) {
       // kill the light
-      memset((void * ) & lights[id], 0, sizeof(BLINKER));
+      memset((void * ) &lights[id], 0, sizeof(BLINKER));
 
       // return id
       return (id);
@@ -2079,9 +2079,9 @@ int blinkColors(int command, BLINKER_PTR new_light, int id) {
 
       // update palette entry
       if (lights[id].state == -1)
-        lpddpal->SetEntries(0, lights[id].color_index, 1, & lights[id].off_color);
+        lpddpal->SetEntries(0, lights[id].color_index, 1, &lights[id].off_color);
       else
-        lpddpal->SetEntries(0, lights[id].color_index, 1, & lights[id].on_color);
+        lpddpal->SetEntries(0, lights[id].color_index, 1, &lights[id].on_color);
 
       // return id
       return (id);
@@ -2107,7 +2107,7 @@ int blinkColors(int command, BLINKER_PTR new_light, int id) {
           lights[index].state = -lights[index].state;
 
           // update color
-          lpddpal->SetEntries(0, lights[index].color_index, 1, & lights[index].on_color);
+          lpddpal->SetEntries(0, lights[index].color_index, 1, &lights[index].on_color);
 
         }
 
@@ -2121,7 +2121,7 @@ int blinkColors(int command, BLINKER_PTR new_light, int id) {
           lights[index].state = -lights[index].state;
 
           // update color
-          lpddpal->SetEntries(0, lights[index].color_index, 1, & lights[index].off_color);
+          lpddpal->SetEntries(0, lights[index].color_index, 1, &lights[index].off_color);
 
         }
       }
@@ -2146,7 +2146,7 @@ int drawTextGDI(char * text, int x, int y, COLORREF color, LPDIRECTDRAWSURFACE7 
   HDC xdc; // the working dc
 
   // get the dc from surface
-  if (FAILED(lpdds->GetDC( & xdc)))
+  if (FAILED(lpdds->GetDC( &xdc)))
     return (0);
 
   // set the colors for the text up
@@ -2171,7 +2171,7 @@ int drawTextGDI(char * text, int x, int y, int color, LPDIRECTDRAWSURFACE7 lpdds
   HDC xdc; // the working dc
 
   // get the dc from surface
-  if (FAILED(lpdds->GetDC( & xdc)))
+  if (FAILED(lpdds->GetDC( &xdc)))
     return (0);
 
   // set the colors for the text up
@@ -2206,10 +2206,10 @@ int openErrorFile(char * filename, FILE * fp_override) {
   char * timeline;
   char timestring[280];
 
-  _ftime( & timebuffer);
-  timeline = ctime( & (timebuffer.time));
+  _ftime( &timebuffer);
+  timeline = ctime( &(timebuffer.time));
 
-  sprintf(timestring, "%.19s.%hu, %s", timeline, timebuffer.millitm, & timeline[20]);
+  sprintf(timestring, "%.19s.%hu, %s", timeline, timebuffer.millitm, &timeline[20]);
 
   // write out error header with time
   writeError("\nOpening Error Output File (%s) on %s\n", filename, timestring);
@@ -2546,10 +2546,10 @@ int scrollBitmap(BITMAP_IMAGE_PTR image, int dx, int dy) {
     if (dx > 0) {
       // scroll right
       // create bitmap to hold region that is scrolled around
-      createBitmap( & temp_image, 0, 0, dx, image->height, image->bpp);
+      createBitmap( &temp_image, 0, 0, dx, image->height, image->bpp);
 
       // copy region we are going to scroll and wrap around
-      copyBitmap( & temp_image, 0, 0,
+      copyBitmap( &temp_image, 0, 0,
         image, image->width - dx, 0,
         dx, image->height);
 
@@ -2567,7 +2567,7 @@ int scrollBitmap(BITMAP_IMAGE_PTR image, int dx, int dy) {
       }
 
       // and now copy it back
-      copyBitmap(image, 0, 0, & temp_image, 0, 0,
+      copyBitmap(image, 0, 0, &temp_image, 0, 0,
         dx, image->height);
 
     } else {
@@ -2575,10 +2575,10 @@ int scrollBitmap(BITMAP_IMAGE_PTR image, int dx, int dy) {
       dx = -dx; // invert sign
 
       // create bitmap to hold region that is scrolled around
-      createBitmap( & temp_image, 0, 0, dx, image->height, image->bpp);
+      createBitmap( &temp_image, 0, 0, dx, image->height, image->bpp);
 
       // copy region we are going to scroll and wrap around
-      copyBitmap( & temp_image, 0, 0,
+      copyBitmap( &temp_image, 0, 0,
         image, 0, 0,
         dx, image->height);
 
@@ -2596,7 +2596,7 @@ int scrollBitmap(BITMAP_IMAGE_PTR image, int dx, int dy) {
       }
 
       // and now copy it back
-      copyBitmap(image, image->width - dx, 0, & temp_image, 0, 0,
+      copyBitmap(image, image->width - dx, 0, &temp_image, 0, 0,
         dx, image->height);
 
     }
@@ -2645,11 +2645,11 @@ int loadBitmapFile(BITMAP_FILE_PTR bitmap, char * filename) {
   OFSTRUCT file_data; // the file data information
 
   // open the file if it exists
-  if ((file_handle = OpenFile(filename, & file_data, OF_READ)) == -1)
+  if ((file_handle = OpenFile(filename, &file_data, OF_READ)) == -1)
     return (0);
 
   // now load the bitmap file header
-  _lread(file_handle, & bitmap->bitmapfileheader, sizeof(BITMAPFILEHEADER));
+  _lread(file_handle, &bitmap->bitmapfileheader, sizeof(BITMAPFILEHEADER));
 
   // test if this is a bitmap file
   if (bitmap->bitmapfileheader.bfType != BITMAP_ID) {
@@ -2665,11 +2665,11 @@ int loadBitmapFile(BITMAP_FILE_PTR bitmap, char * filename) {
   // first the bitmap infoheader
 
   // now load the bitmap file header
-  _lread(file_handle, & bitmap->bitmapinfoheader, sizeof(BITMAPINFOHEADER));
+  _lread(file_handle, &bitmap->bitmapinfoheader, sizeof(BITMAPINFOHEADER));
 
   // now load the color palette if there is one
   if (bitmap->bitmapinfoheader.biBitCount == 8) {
-    _lread(file_handle, & bitmap->palette, MAX_COLORS_PALETTE * sizeof(PALETTEENTRY));
+    _lread(file_handle, &bitmap->palette, MAX_COLORS_PALETTE * sizeof(PALETTEENTRY));
 
     // now set all the flags in the palette correctly and fix the reversed
     // BGR RGBQUAD data format
@@ -2826,7 +2826,7 @@ int flipBitmap(UCHAR * image, int bytes_per_line, int height) {
 
   // flip vertically
   for (index = 0; index < height; index++)
-    memcpy( & image[((height - 1) - index) * bytes_per_line], &
+    memcpy( &image[((height - 1) - index) * bytes_per_line], &
       buffer[index * bytes_per_line], bytes_per_line);
 
   // release the memory
@@ -4455,8 +4455,8 @@ float calcFastDistance3D(float fx, float fy, float fz) {
 }
 
 int findBoundingBoxPolygon2D(POLYGON2D_PTR poly,
-  float & min_x, float & max_x,
-  float & min_y, float & max_y) {
+  float &min_x, float &max_x,
+  float &min_y, float &max_y) {
   // this function finds the bounding box of a 2D polygon
   // and returns the values in the sent vars
 
@@ -5386,7 +5386,7 @@ int translatePolygon2DMatrix(POLYGON2D_PTR poly, int dx, int dy) {
   MATRIX3X2 mt; // used to hold translation transform matrix
 
   // initialize the matrix with translation values dx dy
-  Mat_Init_3X2( & mt, 1, 0, 0, 1, dx, dy);
+  Mat_Init_3X2(&mt, 1, 0, 0, 1, dx, dy);
 
   // create a 1x2 matrix to do the transform
   MATRIX1X2 p0 = {
@@ -5399,7 +5399,7 @@ int translatePolygon2DMatrix(POLYGON2D_PTR poly, int dx, int dy) {
   }; // this will hold result
 
   // now translate via a matrix multiply
-  Mat_Mul_1X2_3X2( & p0, & mt, & p1);
+  Mat_Mul_1X2_3X2(&p0,&mt,&p1);
 
   // now copy the result back into polygon
   poly->x0 = p1.M[0];
@@ -5423,7 +5423,7 @@ int rotatePolygon2DMatrix(POLYGON2D_PTR poly, int theta) {
   MATRIX3X2 mr; // used to hold rotation transform matrix
 
   // initialize the matrix with translation values dx dy
-  Mat_Init_3X2( & mr, cosineLookup[theta], sineLookup[theta],
+  Mat_Init_3X2(&mr, cosineLookup[theta], sineLookup[theta],
     -sineLookup[theta], cosineLookup[theta],
     0, 0);
 
@@ -5440,7 +5440,7 @@ int rotatePolygon2DMatrix(POLYGON2D_PTR poly, int theta) {
     }; // this will hold result
 
     // now rotate via a matrix multiply
-    Mat_Mul_1X2_3X2( & p0, & mr, & p1);
+    Mat_Mul_1X2_3X2(&p0,&mr,&p1);
 
     // now copy the result back into vertex
     poly->vList[curr_vert].x = p1.M[0];
@@ -5462,7 +5462,7 @@ int scalePolygon2DMatrix(POLYGON2D_PTR poly, float sx, float sy) {
   MATRIX3X2 ms; // used to hold scaling transform matrix
 
   // initialize the matrix with translation values dx dy
-  Mat_Init_3X2( & ms, sx, 0,
+  Mat_Init_3X2(&ms, sx, 0,
     0, sy,
     0, 0);
 
@@ -5481,7 +5481,7 @@ int scalePolygon2DMatrix(POLYGON2D_PTR poly, float sx, float sy) {
     }; // this will hold result
 
     // now scale via a matrix multiply
-    Mat_Mul_1X2_3X2( & p0, & ms, & p1);
+    Mat_Mul_1X2_3X2(&p0,&ms,&p1);
 
     // now copy the result back into vertex
     poly->vList[curr_vert].x = p1.M[0];

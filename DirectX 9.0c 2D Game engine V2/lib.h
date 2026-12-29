@@ -74,7 +74,7 @@ int colorScan16(int x1, int y1, int x2, int y2,
 // graphics functions
 int drawClipLine(int x0, int y0, int x1, int y1, int color, UCHAR * dest_buffer, int lpitch);
 int drawClipLine16(int x0, int y0, int x1, int y1, int color, UCHAR * dest_buffer, int lpitch);
-int clipLine(int & x1, int & y1, int & x2, int & y2);
+int clipLine(int &x1, int &y1, int &x2, int &y2);
 int drawLine(int xo, int yo, int x1, int y1, int color, UCHAR * vb_start, int lpitch);
 int drawLine16(int xo, int yo, int x1, int y1, int color, UCHAR * vb_start, int lpitch);
 int drawPixel(int x, int y, int color, UCHAR * video_buffer, int lpitch);
@@ -169,8 +169,8 @@ float calcFastDistance3D(float x, float y, float z);
 
 // collision detection functions
 int findBoundingBoxPolygon2D(POLYGON2D_PTR poly,
-  float & min_x, float & max_x,
-  float & min_y, float & max_y);
+  float &min_x, float &max_x,
+  float &min_y, float &max_y);
 
 int Mat_Mul_1X2_3X2(MATRIX1X2_PTR ma,
   MATRIX3X2_PTR mb,

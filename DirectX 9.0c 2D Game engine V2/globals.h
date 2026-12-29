@@ -115,10 +115,10 @@ const double PI_INV = 0.318309886;
 
 // bit manipulation macros
 #define SET_BIT(word, bit_flag)((word) = ((word) | (bit_flag)))
-#define RESET_BIT(word, bit_flag)((word) = ((word) & (~bit_flag)))
+#define RESET_BIT(word, bit_flag)((word) = ((word) &(~bit_flag)))
 
 // initializes a direct draw struct, basically zeros it and sets the dwSize field
-#define DDRAW_INIT_STRUCT(ddstruct) {memset( & ddstruct, 0, sizeof(ddstruct)); ddstruct.dwSize = sizeof(ddstruct);}
+#define DDRAW_INIT_STRUCT(ddstruct) {memset( &ddstruct, 0, sizeof(ddstruct)); ddstruct.dwSize = sizeof(ddstruct);}
 
 // used to compute the min and max of two expresions
 #define MIN(a, b)(((a) < (b)) ? (a) : (b))
