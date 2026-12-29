@@ -115,8 +115,8 @@ int WINAPI WinMain(	HINSTANCE hinstance,
 			GetWindowExStyle(mainWindowHandle));
 
 		// save the global client offsets, they are needed in flipSurface()
-		window_client_x0 = -window_rect.left;
-		window_client_y0 = -window_rect.top;
+		windowClientx0 = -window_rect.left;
+		windowClienty0 = -window_rect.top;
 
 		// now resize the window with a call to MoveWindow()
 		MoveWindow(mainWindowHandle,
