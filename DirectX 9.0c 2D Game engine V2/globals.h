@@ -1,5 +1,16 @@
 #pragma once
 
+#include <windows.h>
+#include <windowsx.h>
+
+// should also add WINMM.LIB as linker dependency 
+#include <mmsystem.h>
+#include <iostream>
+
+#include <ddraw.h>
+
+#include "globals.h"
+
 // defines for windows interface
 #define WINDOW_CLASS_NAME "WIN3DCLASS" // class name
 #define WINDOW_TITLE "DirectX 9.0c 2D Game engine V2"
@@ -115,7 +126,7 @@ const double PI_INV = 0.318309886;
 
 // bit manipulation macros
 #define SET_BIT(word, bit_flag)((word) = ((word) | (bit_flag)))
-#define RESET_BIT(word, bit_flag)((word) = ((word) &(~bit_flag)))
+#define RESET_BIT(word, bit_flag)((word) = ((word) & (~bit_flag)))
 
 // initializes a direct draw struct, basically zeros it and sets the dwSize field
 #define DDRAW_INIT_STRUCT(ddstruct) {memset( &ddstruct, 0, sizeof(ddstruct)); ddstruct.dwSize = sizeof(ddstruct);}
@@ -149,7 +160,6 @@ typedef struct BITMAP_FILE_TAG {
   BITMAPINFOHEADER bitmapinfoheader; // this is all the info including the palette
   PALETTEENTRY palette[256]; // we will store the palette here
   UCHAR * buffer; // this is a pointer to the data
-
 }
 BITMAP_FILE, * BITMAP_FILE_PTR;
 

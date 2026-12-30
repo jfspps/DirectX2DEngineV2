@@ -175,11 +175,47 @@
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
 			<File
+				RelativePath=".\8bitpalette.h"
+				>
+			</File>
+			<File
+				RelativePath=".\bitmap.h"
+				>
+			</File>
+			<File
+				RelativePath=".\blitterobjectengine.h"
+				>
+			</File>
+			<File
+				RelativePath=".\collision.h"
+				>
+			</File>
+			<File
+				RelativePath=".\directdrawmisc.h"
+				>
+			</File>
+			<File
+				RelativePath=".\gdi.h"
+				>
+			</File>
+			<File
 				RelativePath=".\globals.h"
 				>
 			</File>
 			<File
-				RelativePath=".\lib.h"
+				RelativePath=".\math.h"
+				>
+			</File>
+			<File
+				RelativePath=".\rasterisation.h"
+				>
+			</File>
+			<File
+				RelativePath=".\surfaces.h"
+				>
+			</File>
+			<File
+				RelativePath=".\util.h"
 				>
 			</File>
 		</Filter>
@@ -189,11 +225,47 @@
 			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}"
 			>
 			<File
-				RelativePath=".\lib.cpp"
+				RelativePath=".\8bitpalette.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\bitmap.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\blitterobjectengine.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\collision.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\directdrawmisc.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\gdi.cpp"
 				>
 			</File>
 			<File
 				RelativePath=".\main.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\math.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\rasterisation.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\surfaces.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\util.cpp"
 				>
 			</File>
 		</Filter>

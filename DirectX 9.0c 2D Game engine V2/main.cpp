@@ -2,6 +2,8 @@
 #define WIN32_LEAN_AND_MEAN   
 
 #include "lib.h"
+#include "surfaces.h"
+#include "util.h"
 
 int gameInit(void *parms=NULL);
 int gameShutdown(void *parms=NULL);
