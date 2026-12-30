@@ -1,7 +1,6 @@
-#include <windows.h>
-#include <windowsx.h>
+#include "main.h"
 
-#include "lib.h"
+#include "globals.h"
 
 int drawTextGDI(char * text, int x, int y, COLORREF color, LPDIRECTDRAWSURFACE7 lpdds) {
   // this function draws the sent text on the sent surface

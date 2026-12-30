@@ -1,5 +1,6 @@
+#include "main.h"
+
 #include "globals.h"
-#include "lib.h"
 
 int createBOB(BOB_PTR bob, // the bob to create
   int x, int y, // initial posiiton

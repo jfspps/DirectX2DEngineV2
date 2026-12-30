@@ -1,15 +1,6 @@
 #pragma once
 
-#include <windows.h>
-#include <windowsx.h>
-
-// should also add WINMM.LIB as linker dependency 
-#include <mmsystem.h>
-#include <iostream>
-
-#include <ddraw.h>
-
-#include "globals.h"
+#include "main.h"
 
 // defines for windows interface
 #define WINDOW_CLASS_NAME "WIN3DCLASS" // class name

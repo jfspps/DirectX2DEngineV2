@@ -1,7 +1,6 @@
-#include <io.h>
+#include "main.h"
 
-#include "lib.h"
-#include "bitmap.h"
+#include "globals.h"
 
 int createBitmap(BITMAP_IMAGE_PTR image, int x, int y, int width, int height, int bpp) {
   // this function is used to intialize a bitmap, 8 or 16 bit
@@ -260,6 +259,36 @@ int loadImageBitmap16(BITMAP_IMAGE_PTR image, // bitmap image to load with data
 
 }
 
+int copyBitmap(BITMAP_IMAGE_PTR dest_bitmap, int dest_x, int dest_y,
+  BITMAP_IMAGE_PTR source_bitmap, int source_x, int source_y,
+  int width, int height) {
+  // this function copies a bitmap from one source to another
+
+  // make sure the pointers are at least valid
+  if (!dest_bitmap || !source_bitmap)
+    return (0);
+
+  // do some computations
+  int bytes_per_pixel = (source_bitmap->bpp >> 3);
+
+  // create some pointers
+  UCHAR * source_ptr = source_bitmap->buffer + (source_x + source_y * source_bitmap->width) * bytes_per_pixel;
+  UCHAR * dest_ptr = dest_bitmap->buffer + (dest_x + dest_y * dest_bitmap->width) * bytes_per_pixel;
+
+  // now copying is easy :)
+  for (int y = 0; y < height; y++) {
+    // copy this line
+    memcpy(dest_ptr, source_ptr, bytes_per_pixel * width);
+
+    // advance the pointers
+    source_ptr += (source_bitmap->width * bytes_per_pixel);
+    dest_ptr += (dest_bitmap->width * bytes_per_pixel);
+  }
+
+  return (1);
+
+}
+
 int scrollBitmap(BITMAP_IMAGE_PTR image, int dx, int dy) {
   // this function scrolls a bitmap
 
@@ -337,31 +366,26 @@ int scrollBitmap(BITMAP_IMAGE_PTR image, int dx, int dy) {
   return (1);
 }
 
-int copyBitmap(BITMAP_IMAGE_PTR dest_bitmap, int dest_x, int dest_y,
-  BITMAP_IMAGE_PTR source_bitmap, int source_x, int source_y,
-  int width, int height) {
-  // this function copies a bitmap from one source to another
+int flipBitmap(UCHAR * image, int bytes_per_line, int height) {
+  // this function is used to flip bottom-up .BMP images
 
-  // make sure the pointers are at least valid
-  if (!dest_bitmap || !source_bitmap)
+  UCHAR * buffer; // used to perform the image processing
+  int index; // looping index
+
+  // allocate the temporary buffer
+  if (!(buffer = (UCHAR * ) malloc(bytes_per_line * height)))
     return (0);
 
-  // do some computations
-  int bytes_per_pixel = (source_bitmap->bpp >> 3);
+  // copy image to work area
+  memcpy(buffer, image, bytes_per_line * height);
 
-  // create some pointers
-  UCHAR * source_ptr = source_bitmap->buffer + (source_x + source_y * source_bitmap->width) * bytes_per_pixel;
-  UCHAR * dest_ptr = dest_bitmap->buffer + (dest_x + dest_y * dest_bitmap->width) * bytes_per_pixel;
+  // flip vertically
+  for (index = 0; index < height; index++)
+    memcpy( &image[((height - 1) - index) * bytes_per_line], &
+      buffer[index * bytes_per_line], bytes_per_line);
 
-  // now copying is easy :)
-  for (int y = 0; y < height; y++) {
-    // copy this line
-    memcpy(dest_ptr, source_ptr, bytes_per_pixel * width);
-
-    // advance the pointers
-    source_ptr += (source_bitmap->width * bytes_per_pixel);
-    dest_ptr += (dest_bitmap->width * bytes_per_pixel);
-  }
+  // release the memory
+  free(buffer);
 
   return (1);
 
@@ -538,31 +562,6 @@ int unloadBitmapFile(BITMAP_FILE_PTR bitmap) {
     bitmap->buffer = NULL;
 
   }
-
-  return (1);
-
-}
-
-int flipBitmap(UCHAR * image, int bytes_per_line, int height) {
-  // this function is used to flip bottom-up .BMP images
-
-  UCHAR * buffer; // used to perform the image processing
-  int index; // looping index
-
-  // allocate the temporary buffer
-  if (!(buffer = (UCHAR * ) malloc(bytes_per_line * height)))
-    return (0);
-
-  // copy image to work area
-  memcpy(buffer, image, bytes_per_line * height);
-
-  // flip vertically
-  for (index = 0; index < height; index++)
-    memcpy( &image[((height - 1) - index) * bytes_per_line], &
-      buffer[index * bytes_per_line], bytes_per_line);
-
-  // release the memory
-  free(buffer);
 
   return (1);
 

@@ -1,5 +1,6 @@
+#include "main.h"
+
 #include "globals.h"
-#include "lib.h"
 
 int findBoundingBoxPolygon2D(POLYGON2D_PTR poly,
   float &min_x, float &max_x,

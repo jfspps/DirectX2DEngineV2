@@ -1,44 +1,29 @@
-#include "lib.h"
+#include "main.h"
+
 #include "rasterisation.h"
 
-int drawClipLine16(int x0, int y0, int x1, int y1, int color,
-  UCHAR * dest_buffer, int lpitch) {
-  // this function draws a clipped line
+inline void Mem_Set_WORD(void * dest, USHORT data, int count) {
+  // this function fills or sets unsigned 16-bit aligned memory
+  // count is number of words
 
-  int cxs, cys,
-  cxe, cye;
-
-  // clip and draw each line
-  cxs = x0;
-  cys = y0;
-  cxe = x1;
-  cye = y1;
-
-  // clip the line
-  if (clipLine(cxs, cys, cxe, cye))
-    drawLine16(cxs, cys, cxe, cye, color, dest_buffer, lpitch);
-
-  return (1);
+  _asm {
+    mov edi, dest; edi points to destination memory
+    mov ecx, count; number of 16 - bit words to move
+    mov ax, data; 16 - bit data
+    rep stosw; move data
+  }
 }
 
-int drawClipLine(int x0, int y0, int x1, int y1, int color,
-  UCHAR * dest_buffer, int lpitch) {
-  // this function draws a wireframe triangle
+inline void Mem_Set_QUAD(void * dest, UINT data, int count) {
+  // this function fills or sets unsigned 32-bit aligned memory
+  // count is number of quads
 
-  int cxs, cys,
-  cxe, cye;
-
-  // clip and draw each line
-  cxs = x0;
-  cys = y0;
-  cxe = x1;
-  cye = y1;
-
-  // clip the line
-  if (clipLine(cxs, cys, cxe, cye))
-    drawLine(cxs, cys, cxe, cye, color, dest_buffer, lpitch);
-
-  return (1);
+  _asm {
+    mov edi, dest; edi points to destination memory
+    mov ecx, count; number of 32 - bit words to move
+    mov eax, data; 32 - bit data
+    rep stosd; move data
+  }
 }
 
 int clipLine(int &x1, int &y1, int &x2, int &y2) {
@@ -297,6 +282,7 @@ int clipLine(int &x1, int &y1, int &x2, int &y2) {
 
 }
 
+
 int drawLine(int x0, int y0, // starting position
   int x1, int y1, // ending position
   int color, // color index
@@ -511,6 +497,46 @@ int drawLine16(int x0, int y0, // starting position
 
   return (1);
 
+}
+
+int drawClipLine16(int x0, int y0, int x1, int y1, int color,
+  UCHAR * dest_buffer, int lpitch) {
+  // this function draws a clipped line
+
+  int cxs, cys,
+  cxe, cye;
+
+  // clip and draw each line
+  cxs = x0;
+  cys = y0;
+  cxe = x1;
+  cye = y1;
+
+  // clip the line
+  if (clipLine(cxs, cys, cxe, cye))
+    drawLine16(cxs, cys, cxe, cye, color, dest_buffer, lpitch);
+
+  return (1);
+}
+
+int drawClipLine(int x0, int y0, int x1, int y1, int color,
+  UCHAR * dest_buffer, int lpitch) {
+  // this function draws a wireframe triangle
+
+  int cxs, cys,
+  cxe, cye;
+
+  // clip and draw each line
+  cxs = x0;
+  cys = y0;
+  cxe = x1;
+  cye = y1;
+
+  // clip the line
+  if (clipLine(cxs, cys, cxe, cye))
+    drawLine(cxs, cys, cxe, cye, color, dest_buffer, lpitch);
+
+  return (1);
 }
 
 int drawPixel(int x, int y, int color,
@@ -1948,31 +1974,6 @@ inline int Mat_Init_3X2(MATRIX3X2_PTR ma,
 
   return (1);
 }
-
-inline void Mem_Set_WORD(void * dest, USHORT data, int count) {
-  // this function fills or sets unsigned 16-bit aligned memory
-  // count is number of words
-
-  _asm {
-    mov edi, dest; edi points to destination memory
-    mov ecx, count; number of 16 - bit words to move
-    mov ax, data; 16 - bit data
-    rep stosw; move data
-  }
-}
-
-inline void Mem_Set_QUAD(void * dest, UINT data, int count) {
-  // this function fills or sets unsigned 32-bit aligned memory
-  // count is number of quads
-
-  _asm {
-    mov edi, dest; edi points to destination memory
-    mov ecx, count; number of 32 - bit words to move
-    mov eax, data; 32 - bit data
-    rep stosd; move data
-  }
-}
-
 
 void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
   // this function draws a general n sided polygon

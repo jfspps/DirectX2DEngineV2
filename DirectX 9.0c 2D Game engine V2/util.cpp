@@ -1,12 +1,6 @@
-#include <windows.h>
-#include <windowsx.h>
-
-#include <time.h>
-#include <sys/timeb.h>
+#include "main.h"
 
 #include "globals.h"
-#include "lib.h"
-#include "util.h"
 
 DWORD getClock(void) {
   // this function returns the current tick count
@@ -29,6 +23,32 @@ DWORD waitClock(DWORD count) {
   while ((getClock() - startClockCount) < count);
 
   return (getClock());
+}
+
+
+int writeError(char * string, ...) {
+  // this function prints out the error string to the error file
+
+  char buffer[80]; // working buffer
+
+  va_list arglist; // variable argument list
+
+  // make sure both the error file and string are valid
+  if (!string || !fpError)
+    return (0);
+
+  // print out the string using the variable number of arguments on stack
+  va_start(arglist, string);
+  vsprintf(buffer, string, arglist);
+  va_end(arglist);
+
+  // write string to file
+  fprintf(fpError, buffer);
+
+  // flush buffer incase the system bails
+  fflush(fpError);
+
+  return (1);
 }
 
 
@@ -87,29 +107,4 @@ int closeErrorFile(void) {
   } else
     return (0);
 
-}
-
-int writeError(char * string, ...) {
-  // this function prints out the error string to the error file
-
-  char buffer[80]; // working buffer
-
-  va_list arglist; // variable argument list
-
-  // make sure both the error file and string are valid
-  if (!string || !fpError)
-    return (0);
-
-  // print out the string using the variable number of arguments on stack
-  va_start(arglist, string);
-  vsprintf(buffer, string, arglist);
-  va_end(arglist);
-
-  // write string to file
-  fprintf(fpError, buffer);
-
-  // flush buffer incase the system bails
-  fflush(fpError);
-
-  return (1);
 }

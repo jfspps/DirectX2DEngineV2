@@ -1,8 +1,6 @@
-#include <io.h>
+#include "main.h"
 
 #include "globals.h"
-#include "lib.h"
-#include "surfaces.h"
 
 extern HWND mainWindowHandle;
 

@@ -1,31 +1,12 @@
-#include <windows.h>
-#include <windowsx.h>
+#include "main.h"
 
-// should also add WINMM.LIB as linker dependency 
-#include <mmsystem.h>
-
-#include <iostream>
-#include <conio.h>
-#include <stdlib.h>
-#include <malloc.h>
-#include <memory.h>
-#include <string.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <math.h>
-#include <io.h>
-#include <fcntl.h>
-#include <sys/timeb.h>
-#include <time.h>
-
+#include "globals.h"
 #include "rasterisation.h"
 #include "8bitpalette.h"
 #include "surfaces.h"
 #include "blitterobjectengine.h"
 #include "collision.h"
 #include "util.h"
-
-#include <ddraw.h>    // directX includes
 
 
 extern HWND mainWindowHandle; // save the window handle

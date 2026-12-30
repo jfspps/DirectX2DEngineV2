@@ -203,6 +203,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\main.h"
+				>
+			</File>
+			<File
 				RelativePath=".\math.h"
 				>
 			</File>
