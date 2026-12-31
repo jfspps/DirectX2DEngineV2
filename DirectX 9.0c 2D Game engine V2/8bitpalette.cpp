@@ -511,16 +511,16 @@ void screenTransitions(int effect, UCHAR * vbuffer, int lpitch) {
       // test screen depth
       if (screenBpp == 8) {
         // draw two vertical lines at opposite ends of the screen
-        VLine(0, (screenHeight - 1), (screenWidth - 1) - index, 0, vbuffer, lpitch);
-        VLine(0, (screenHeight - 1), index, 0, vbuffer, lpitch);
-        VLine(0, (screenHeight - 1), (screenWidth - 1) - (index + 1), 0, vbuffer, lpitch);
-        VLine(0, (screenHeight - 1), index + 1, 0, vbuffer, lpitch);
+        verticalLine8bit(0, (screenHeight - 1), (screenWidth - 1) - index, 0, vbuffer, lpitch);
+        verticalLine8bit(0, (screenHeight - 1), index, 0, vbuffer, lpitch);
+        verticalLine8bit(0, (screenHeight - 1), (screenWidth - 1) - (index + 1), 0, vbuffer, lpitch);
+        verticalLine8bit(0, (screenHeight - 1), index + 1, 0, vbuffer, lpitch);
       } else if (screenBpp == 16) {
         // 16-bit mode draw two vertical lines at opposite ends of the screen
-        VLine16(0, (screenHeight - 1), (screenWidth - 1) - index, 0, vbuffer, lpitch);
-        VLine16(0, (screenHeight - 1), index, 0, vbuffer, lpitch);
-        VLine16(0, (screenHeight - 1), (screenWidth - 1) - (index + 1), 0, vbuffer, lpitch);
-        VLine16(0, (screenHeight - 1), index + 1, 0, vbuffer, lpitch);
+        verticalLine16bit(0, (screenHeight - 1), (screenWidth - 1) - index, 0, vbuffer, lpitch);
+        verticalLine16bit(0, (screenHeight - 1), index, 0, vbuffer, lpitch);
+        verticalLine16bit(0, (screenHeight - 1), (screenWidth - 1) - (index + 1), 0, vbuffer, lpitch);
+        verticalLine16bit(0, (screenHeight - 1), index + 1, 0, vbuffer, lpitch);
       }
     }
 
@@ -538,16 +538,16 @@ void screenTransitions(int effect, UCHAR * vbuffer, int lpitch) {
       // test screen depth
       if (screenBpp == 8) {
         // draw two horizontal lines at opposite ends of the screen
-        HLine(0, (screenWidth - 1), (screenHeight - 1) - index, 0, vbuffer, lpitch);
-        HLine(0, (screenWidth - 1), index, 0, vbuffer, lpitch);
-        HLine(0, (screenWidth - 1), (screenHeight - 1) - (index + 1), 0, vbuffer, lpitch);
-        HLine(0, (screenWidth - 1), index + 1, 0, vbuffer, lpitch);
+        horizontalLine8bit(0, (screenWidth - 1), (screenHeight - 1) - index, 0, vbuffer, lpitch);
+        horizontalLine8bit(0, (screenWidth - 1), index, 0, vbuffer, lpitch);
+        horizontalLine8bit(0, (screenWidth - 1), (screenHeight - 1) - (index + 1), 0, vbuffer, lpitch);
+        horizontalLine8bit(0, (screenWidth - 1), index + 1, 0, vbuffer, lpitch);
       } else if (screenBpp == 16) {
         // draw two horizontal lines at opposite ends of the screen
-        HLine16(0, (screenWidth - 1), (screenHeight - 1) - index, 0, vbuffer, lpitch);
-        HLine16(0, (screenWidth - 1), index, 0, vbuffer, lpitch);
-        HLine16(0, (screenWidth - 1), (screenHeight - 1) - (index + 1), 0, vbuffer, lpitch);
-        HLine16(0, (screenWidth - 1), index + 1, 0, vbuffer, lpitch);
+        horizontalLine16bit(0, (screenWidth - 1), (screenHeight - 1) - index, 0, vbuffer, lpitch);
+        horizontalLine16bit(0, (screenWidth - 1), index, 0, vbuffer, lpitch);
+        horizontalLine16bit(0, (screenWidth - 1), (screenHeight - 1) - (index + 1), 0, vbuffer, lpitch);
+        horizontalLine16bit(0, (screenWidth - 1), index + 1, 0, vbuffer, lpitch);
       }
     }
 
@@ -565,30 +565,30 @@ void screenTransitions(int effect, UCHAR * vbuffer, int lpitch) {
       // test screen depth
       if (screenBpp == 8) {
         // draw two horizontal lines at opposite ends of the screen
-        HLine(0, (screenWidth - 1), (screenHeight - 1) - index % (screenHeight / 2), 0, vbuffer, lpitch);
-        HLine(0, (screenWidth - 1), index % (screenHeight / 2), 0, vbuffer, lpitch);
-        HLine(0, (screenWidth - 1), (screenHeight - 1) - (index % (screenHeight / 2) + 1), 0, vbuffer, lpitch);
-        HLine(0, (screenWidth - 1), index % (screenHeight / 2) + 1, 0, vbuffer, lpitch);
+        horizontalLine8bit(0, (screenWidth - 1), (screenHeight - 1) - index % (screenHeight / 2), 0, vbuffer, lpitch);
+        horizontalLine8bit(0, (screenWidth - 1), index % (screenHeight / 2), 0, vbuffer, lpitch);
+        horizontalLine8bit(0, (screenWidth - 1), (screenHeight - 1) - (index % (screenHeight / 2) + 1), 0, vbuffer, lpitch);
+        horizontalLine8bit(0, (screenWidth - 1), index % (screenHeight / 2) + 1, 0, vbuffer, lpitch);
 
         // draw two vertical lines at opposite ends of the screen
-        VLine(0, (screenHeight - 1), (screenWidth - 1) - index, 0, vbuffer, lpitch);
-        VLine(0, (screenHeight - 1), index, 0, vbuffer, lpitch);
-        VLine(0, (screenHeight - 1), (screenWidth - 1) - (index + 1), 0, vbuffer, lpitch);
-        VLine(0, (screenHeight - 1), index + 1, 0, vbuffer, lpitch);
+        verticalLine8bit(0, (screenHeight - 1), (screenWidth - 1) - index, 0, vbuffer, lpitch);
+        verticalLine8bit(0, (screenHeight - 1), index, 0, vbuffer, lpitch);
+        verticalLine8bit(0, (screenHeight - 1), (screenWidth - 1) - (index + 1), 0, vbuffer, lpitch);
+        verticalLine8bit(0, (screenHeight - 1), index + 1, 0, vbuffer, lpitch);
       } else
         // test screen depth
         if (screenBpp == 16) {
           // draw two horizontal lines at opposite ends of the screen
-          HLine16(0, (screenWidth - 1), (screenHeight - 1) - index % (screenHeight / 2), 0, vbuffer, lpitch);
-          HLine16(0, (screenWidth - 1), index % (screenHeight / 2), 0, vbuffer, lpitch);
-          HLine16(0, (screenWidth - 1), (screenHeight - 1) - (index % (screenHeight / 2) + 1), 0, vbuffer, lpitch);
-          HLine16(0, (screenWidth - 1), index % (screenHeight / 2) + 1, 0, vbuffer, lpitch);
+          horizontalLine16bit(0, (screenWidth - 1), (screenHeight - 1) - index % (screenHeight / 2), 0, vbuffer, lpitch);
+          horizontalLine16bit(0, (screenWidth - 1), index % (screenHeight / 2), 0, vbuffer, lpitch);
+          horizontalLine16bit(0, (screenWidth - 1), (screenHeight - 1) - (index % (screenHeight / 2) + 1), 0, vbuffer, lpitch);
+          horizontalLine16bit(0, (screenWidth - 1), index % (screenHeight / 2) + 1, 0, vbuffer, lpitch);
 
           // draw two vertical lines at opposite ends of the screen
-          VLine16(0, (screenHeight - 1), (screenWidth - 1) - index, 0, vbuffer, lpitch);
-          VLine16(0, (screenHeight - 1), index, 0, vbuffer, lpitch);
-          VLine16(0, (screenHeight - 1), (screenWidth - 1) - (index + 1), 0, vbuffer, lpitch);
-          VLine16(0, (screenHeight - 1), index + 1, 0, vbuffer, lpitch);
+          verticalLine16bit(0, (screenHeight - 1), (screenWidth - 1) - index, 0, vbuffer, lpitch);
+          verticalLine16bit(0, (screenHeight - 1), index, 0, vbuffer, lpitch);
+          verticalLine16bit(0, (screenHeight - 1), (screenWidth - 1) - (index + 1), 0, vbuffer, lpitch);
+          verticalLine16bit(0, (screenHeight - 1), index + 1, 0, vbuffer, lpitch);
         }
     }
 
@@ -600,10 +600,10 @@ void screenTransitions(int effect, UCHAR * vbuffer, int lpitch) {
 
     if (screenBpp == 8)
       for (index = 0; index <= screenWidth * screenHeight * 4; index++)
-        drawPixel(rand() % screenWidth, rand() % screenHeight, 0, vbuffer, lpitch);
+        drawPixel8bit(rand() % screenWidth, rand() % screenHeight, 0, vbuffer, lpitch);
     else if (screenBpp == 16)
       for (index = 0; index <= screenWidth * screenHeight * 4; index++)
-        drawPixel16(rand() % screenWidth, rand() % screenHeight, 0, vbuffer, lpitch);
+        drawPixel16bit(rand() % screenWidth, rand() % screenHeight, 0, vbuffer, lpitch);
 
   }
   break;

@@ -2,42 +2,96 @@
 
 #include "globals.h"
 
-int drawClipLine(int x0, int y0, int x1, int y1, int color, UCHAR * dest_buffer, int lpitch);
-int drawClipLine16(int x0, int y0, int x1, int y1, int color, UCHAR * dest_buffer, int lpitch);
+/*
+* Clips a line by updating the endpoints (x1, y1) and (x2, y2)
+*/
 int clipLine(int &x1, int &y1, int &x2, int &y2);
-int drawLine(int xo, int yo, int x1, int y1, int color, UCHAR * vb_start, int lpitch);
-int drawLine16(int xo, int yo, int x1, int y1, int color, UCHAR * vb_start, int lpitch);
-int drawPixel(int x, int y, int color, UCHAR * video_buffer, int lpitch);
+
+/*
+*Draws a line between two endpoints at (x0, y0) and (x1, y1) in 8-bit mode. Based on Bresenham's algorithm.
+*/
+int drawLine8bit(int xo, int yo, int x1, int y1, int color, UCHAR * vbuffer, int lpitch);
+
+/*
+*Draws a line between two endpoints at (x0, y0) and (x1, y1) in 16-bit mode. Based on Bresenham's algorithm.
+*/
+int drawLine16bit(int x0, int y0, int x1, int y1, USHORT colour, UCHAR *vbuffer, int lpitch);
+
+/*
+* Draws a clipped line starting from the endpoints (x1, y1) and (x2, y2), 8-bit mode only.
+*/
+int drawClipLine8bit(int x0, int y0, int x1, int y1, UCHAR colour, UCHAR *vbuffer, int lpitch);
+
+/*
+* Draws a clipped line starting from the endpoints (x1, y1) and (x2, y2), 16-bit mode only.
+*/
+int drawClipLine16bit(int x0, int y0, int x1, int y1, int color, UCHAR *vbuffer, int lpitch);
+
+/*
+* Draws (plots) a coloured pixel at (x, y) in the video buffer provided. 8-bit mode.
+*/
+int drawPixel8bit(int x, int y, int color, UCHAR *vbuffer, int lpitch);
+
+/*
+* Draws (plots) a coloured pixel at (x, y) in the video buffer provided. 16-bit mode.
+*/
+int drawPixel16bit(int x, int y, int color, UCHAR *vbuffer, int lpitch);
+
+/*
+* Draws a filled rectangle with DirectDraw methods
+*/
 int drawRectangle(int x1, int y1, int x2, int y2, int color, LPDIRECTDRAWSURFACE7 lpdds);
 
-void HLine(int x1, int x2, int y, int color, UCHAR * vbuffer, int lpitch);
-void VLine(int y1, int y2, int x, int color, UCHAR * vbuffer, int lpitch);
-void HLine16(int x1, int x2, int y, int color, UCHAR * vbuffer, int lpitch);
-void VLine16(int y1, int y2, int x, int color, UCHAR * vbuffer, int lpitch);
-int drawPixel16(int x, int y, int color, UCHAR * video_buffer, int lpitch);
+/*
+* Draws a horizontal line with Mem_Set_WORD. 8-bit mode.
+*/
+void horizontalLine8bit(int x1, int x2, int y, int color, UCHAR * vbuffer, int lpitch);
 
-// 2D 8-bit, 16-bit triangle rendering
-void drawTopTriangle(int x1, int y1, int x2, int y2, int x3, int y3, int color, UCHAR * dest_buffer, int mempitch);
-void drawBottomTriangle(int x1, int y1, int x2, int y2, int x3, int y3, int color, UCHAR * dest_buffer, int mempitch);
+/*
+* Draws a vertical line based on the pitch. 8-bit mode.
+*/
+void verticalLine8bit(int y1, int y2, int x, int color, UCHAR * vbuffer, int lpitch);
 
-void drawTopTriangle16(int x1, int y1, int x2, int y2, int x3, int y3, int color, UCHAR * dest_buffer, int mempitch);
-void drawBottomTriangle16(int x1, int y1, int x2, int y2, int x3, int y3, int color, UCHAR * dest_buffer, int mempitch);
+/*
+* Draws a horizontal line with Mem_Set_WORD. 16-bit mode.
+*/
+void horizontalLine16bit(int x1, int x2, int y, int color, UCHAR * vbuffer, int lpitch);
 
-void drawTopTriangleFP(int x1, int y1, int x2, int y2, int x3, int y3, int color, UCHAR * dest_buffer, int mempitch);
-void drawBottomTriangleFP(int x1, int y1, int x2, int y2, int x3, int y3, int color, UCHAR * dest_buffer, int mempitch);
+/*
+* Draws a vertical line based on the pitch. 16-bit mode.
+*/
+void verticalLine16bit(int y1, int y2, int x, int color, UCHAR * vbuffer, int lpitch);
+
+/*
+* Draws a flat-top triangle, 8-bit mode.
+*/
+void drawFlatTopTriangle8bit(int xleft, int yleft, int xright, int yright, int xb, int yb,
+	int colour, UCHAR *vbuffer, int mempitch);
+
+/*
+* Draws a flat-bottom triangle, 8-bit mode.
+*/
+void drawFlatBottomTriangle8bit(int xt, int yt, int xleft, int yleft, int xright, int yright, 
+	int colour, UCHAR *vbuffer, int mempitch);
+
+void drawTopTriangle16(int x1, int y1, int x2, int y2, int x3, int y3, int color, UCHAR * vbuffer, int mempitch);
+void drawBottomTriangle16(int x1, int y1, int x2, int y2, int x3, int y3, int color, UCHAR * vbuffer, int mempitch);
+
+void drawTopTriangleFP(int x1, int y1, int x2, int y2, int x3, int y3, int color, UCHAR * vbuffer, int mempitch);
+void drawBottomTriangleFP(int x1, int y1, int x2, int y2, int x3, int y3, int color, UCHAR * vbuffer, int mempitch);
 
 void drawTriangle2D(int x1, int y1, int x2, int y2, int x3, int y3,
-  int color, UCHAR * dest_buffer, int mempitch);
+  int color, UCHAR * vbuffer, int mempitch);
 
 void drawTriangle2D16(int x1, int y1, int x2, int y2, int x3, int y3,
-  int color, UCHAR * dest_buffer, int mempitch);
+  int color, UCHAR * vbuffer, int mempitch);
 
 void drawTriangleFP2D(int x1, int y1, int x2, int y2, int x3, int y3,
-  int color, UCHAR * dest_buffer, int mempitch);
+  int color, UCHAR * vbuffer, int mempitch);
 
 inline void drawQuadrilateralFP2D(int x0, int y0, int x1, int y1,
   int x2, int y2, int x3, int y3,
-  int color, UCHAR * dest_buffer, int mempitch);
+  int color, UCHAR * vbuffer, int mempitch);
 
 // general 2D 8-bit, 16-bit polygon rendering and transforming functions
 void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch);
