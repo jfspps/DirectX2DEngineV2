@@ -906,15 +906,15 @@ void drawFlatBottomTriangle8bit(
 	}
 }
 
-void drawTopTriangle16(int x1, int y1,
-  int x2, int y2,
-  int x3, int y3,
+void drawFlatTopTriangle16bit(int xleft, int yleft,
+  int xright, int yright,
+  int xb, int yb,
   int color,
   UCHAR * _dest_buffer, int mempitch) {
 
   float dx_right, // the dx/dy ratio of the right edge of line
   dx_left, // the dx/dy ratio of the left edge of line
-  xs, xe, // the starting and ending points of the edges
+  xStart, xEnd, // the starting and ending points of the edges
   height; // the height of the triangle
 
   int temp_x, // used during sorting as temps
@@ -931,65 +931,65 @@ void drawTopTriangle16(int x1, int y1,
   // recompute mempitch in 16-bit words
   mempitch = (mempitch >> 1);
 
-  // test order of x1 and x2
-  if (x2 < x1) {
-    temp_x = x2;
-    x2 = x1;
-    x1 = temp_x;
+  // test order of xleft and xright
+  if (xright < xleft) {
+    temp_x = xright;
+    xright = xleft;
+    xleft = temp_x;
   }
 
   // compute delta's
-  height = y3 - y1;
+  height = yb - yleft;
 
-  dx_left = (x3 - x1) / height;
-  dx_right = (x3 - x2) / height;
+  dx_left = (xb - xleft) / height;
+  dx_right = (xb - xright) / height;
 
   // set starting points
-  xs = (float) x1;
-  xe = (float) x2 + (float) 0.5;
+  xStart = (float) xleft;
+  xEnd = (float) xright + (float) 0.5;
 
   // perform y clipping
-  if (y1 < minClipY) {
-    // compute new xs and ys
-    xs = xs + dx_left * (float)(-y1 + minClipY);
-    xe = xe + dx_right * (float)(-y1 + minClipY);
+  if (yleft < minClipY) {
+    // compute new xStart and ys
+    xStart = xStart + dx_left * (float)(-yleft + minClipY);
+    xEnd = xEnd + dx_right * (float)(-yleft + minClipY);
 
-    // reset y1
-    y1 = minClipY;
+    // reset yleft
+    yleft = minClipY;
 
   }
 
-  if (y3 > maxClipY)
-    y3 = maxClipY;
+  if (yb > maxClipY)
+    yb = maxClipY;
 
   // compute starting address in video memory
-  dest_addr = vbuffer + y1 * mempitch;
+  dest_addr = vbuffer + yleft * mempitch;
 
   // test if x clipping is needed
-  if (x1 >= minClipX && x1 <= maxClipX &&
-    x2 >= minClipX && x2 <= maxClipX &&
-    x3 >= minClipX && x3 <= maxClipX) {
+  if (xleft >= minClipX && xleft <= maxClipX &&
+    xright >= minClipX && xright <= maxClipX &&
+    xb >= minClipX && xb <= maxClipX) {
     // draw the triangle
-    for (temp_y = y1; temp_y <= y3; temp_y++, dest_addr += mempitch) {
+    for (temp_y = yleft; temp_y <= yb; temp_y++, dest_addr += mempitch) {
       // draw the line
-      Mem_Set_WORD(dest_addr + (unsigned int) xs, color, (unsigned int)(xe - xs + 1));
+      Mem_Set_WORD(dest_addr + (unsigned int) xStart, color, (unsigned int)(xEnd - xStart + 1));
 
       // adjust starting point and ending point
-      xs += dx_left;
-      xe += dx_right;
+      xStart += dx_left;
+      xEnd += dx_right;
     }
   } else {
     // clip x axis with slower version
 
     // draw the triangle
-    for (temp_y = y1; temp_y <= y3; temp_y++, dest_addr += mempitch) {
+    for (temp_y = yleft; temp_y <= yb; temp_y++, dest_addr += mempitch) {
       // do x clip
-      left = (int) xs;
-      right = (int) xe;
+      left = (int) xStart;
+      right = (int) xEnd;
 
       // adjust starting point and ending point
-      xs += dx_left;
-      xe += dx_right;
+      xStart += dx_left;
+      xEnd += dx_right;
 
       // clip line
       if (left < minClipX) {
@@ -1012,15 +1012,15 @@ void drawTopTriangle16(int x1, int y1,
   }
 }
 
-void drawBottomTriangle16(int x1, int y1,
-  int x2, int y2,
-  int x3, int y3,
+void drawFlatBottomTriangle16bit(int xt, int yt,
+  int xleft, int yleft,
+  int xright, int yright,
   int color,
   UCHAR * _dest_buffer, int mempitch) {
 
   float dx_right, // the dx/dy ratio of the right edge of line
   dx_left, // the dx/dy ratio of the left edge of line
-  xs, xe, // the starting and ending points of the edges
+  xStart, xEnd, // the starting and ending points of the edges
   height; // the height of the triangle
 
   int temp_x, // used during sorting as temps
@@ -1037,64 +1037,64 @@ void drawBottomTriangle16(int x1, int y1,
   // recompute mempitch in 16-bit words
   mempitch = (mempitch >> 1);
 
-  // test order of x1 and x2
-  if (x3 < x2) {
-    temp_x = x2;
-    x2 = x3;
-    x3 = temp_x;
+  // test order of xt and xleft
+  if (xright < xleft) {
+    temp_x = xleft;
+    xleft = xright;
+    xright = temp_x;
   }
 
   // compute delta's
-  height = y3 - y1;
+  height = yright - yt;
 
-  dx_left = (x2 - x1) / height;
-  dx_right = (x3 - x1) / height;
+  dx_left = (xleft - xt) / height;
+  dx_right = (xright - xt) / height;
 
   // set starting points
-  xs = (float) x1;
-  xe = (float) x1; // +(float)0.5;
+  xStart = (float) xt;
+  xEnd = (float) xt; // +(float)0.5;
 
   // perform y clipping
-  if (y1 < minClipY) {
-    // compute new xs and ys
-    xs = xs + dx_left * (float)(-y1 + minClipY);
-    xe = xe + dx_right * (float)(-y1 + minClipY);
+  if (yt < minClipY) {
+    // compute new xStart and ys
+    xStart = xStart + dx_left * (float)(-yt + minClipY);
+    xEnd = xEnd + dx_right * (float)(-yt + minClipY);
 
-    // reset y1
-    y1 = minClipY;
+    // reset yt
+    yt = minClipY;
   }
 
-  if (y3 > maxClipY)
-    y3 = maxClipY;
+  if (yright > maxClipY)
+    yright = maxClipY;
 
   // compute starting address in video memory
-  dest_addr = vbuffer + y1 * mempitch;
+  dest_addr = vbuffer + yt * mempitch;
 
   // test if x clipping is needed
-  if (x1 >= minClipX && x1 <= maxClipX &&
-    x2 >= minClipX && x2 <= maxClipX &&
-    x3 >= minClipX && x3 <= maxClipX) {
+  if (xt >= minClipX && xt <= maxClipX &&
+    xleft >= minClipX && xleft <= maxClipX &&
+    xright >= minClipX && xright <= maxClipX) {
     // draw the triangle
-    for (temp_y = y1; temp_y <= y3; temp_y++, dest_addr += mempitch) {
+    for (temp_y = yt; temp_y <= yright; temp_y++, dest_addr += mempitch) {
       // draw the line
-      Mem_Set_WORD(dest_addr + (unsigned int) xs, color, (unsigned int)(xe - xs + 1));
+      Mem_Set_WORD(dest_addr + (unsigned int) xStart, color, (unsigned int)(xEnd - xStart + 1));
 
       // adjust starting point and ending point
-      xs += dx_left;
-      xe += dx_right;
+      xStart += dx_left;
+      xEnd += dx_right;
     }
   } else {
     // clip x axis with slower version
 
     // draw the triangle
-    for (temp_y = y1; temp_y <= y3; temp_y++, dest_addr += mempitch) {
+    for (temp_y = yt; temp_y <= yright; temp_y++, dest_addr += mempitch) {
       // do x clip
-      left = (int) xs;
-      right = (int) xe;
+      left = (int) xStart;
+      right = (int) xEnd;
 
       // adjust starting point and ending point
-      xs += dx_left;
-      xe += dx_right;
+      xStart += dx_left;
+      xEnd += dx_right;
 
       // clip line
       if (left < minClipX) {
@@ -1116,81 +1116,11 @@ void drawBottomTriangle16(int x1, int y1,
   }
 }
 
-void drawTriangleFP2D(int x1, int y1,
+void drawTriangle2D8Bit(int x1, int y1,
   int x2, int y2,
   int x3, int y3,
   int color,
   UCHAR * vbuffer, int mempitch) {
-  // this function draws a triangle on the destination buffer using fixed point
-  // it decomposes all triangles into a pair of flat top, flat bottom
-
-  int temp_x, // used for sorting
-  temp_y,
-  new_x;
-
-  // test for h lines and v lines
-  if ((x1 == x2 && x2 == x3) || (y1 == y2 && y2 == y3))
-    return;
-
-  // sort p1,p2,p3 in ascending y order
-  if (y2 < y1) {
-    temp_x = x2;
-    temp_y = y2;
-    x2 = x1;
-    y2 = y1;
-    x1 = temp_x;
-    y1 = temp_y;
-  }
-
-  // now we know that p1 and p2 are in order
-  if (y3 < y1) {
-    temp_x = x3;
-    temp_y = y3;
-    x3 = x1;
-    y3 = y1;
-    x1 = temp_x;
-    y1 = temp_y;
-  }
-
-  // finally test y3 against y2
-  if (y3 < y2) {
-    temp_x = x3;
-    temp_y = y3;
-    x3 = x2;
-    y3 = y2;
-    x2 = temp_x;
-    y2 = temp_y;
-
-  }
-
-  // do trivial rejection tests for clipping
-  if (y3 < minClipY || y1 > maxClipY ||
-    (x1 < minClipX && x2 < minClipX && x3 < minClipX) ||
-    (x1 > maxClipX && x2 > maxClipX && x3 > maxClipX))
-    return;
-
-  // test if top of triangle is flat
-  if (y1 == y2) {
-    drawTopTriangleFP(x1, y1, x2, y2, x3, y3, color, vbuffer, mempitch);
-  } else if (y2 == y3) {
-    drawBottomTriangleFP(x1, y1, x2, y2, x3, y3, color, vbuffer, mempitch);
-  } else {
-    // general triangle that's needs to be broken up along long edge
-    new_x = x1 + (int)(0.5 + (float)(y2 - y1) * (float)(x3 - x1) / (float)(y3 - y1));
-
-    // draw each sub-triangle
-    drawBottomTriangleFP(x1, y1, new_x, y2, x2, y2, color, vbuffer, mempitch);
-    drawTopTriangleFP(x2, y2, new_x, y2, x3, y3, color, vbuffer, mempitch);
-  }
-}
-
-void drawTriangle2D(int x1, int y1,
-  int x2, int y2,
-  int x3, int y3,
-  int color,
-  UCHAR * vbuffer, int mempitch) {
-  // this function draws a triangle on the destination buffer
-  // it decomposes all triangles into a pair of flat top, flat bottom
 
   int temp_x, // used for sorting
   temp_y,
@@ -1252,13 +1182,11 @@ void drawTriangle2D(int x1, int y1,
   }
 }
 
-void drawTriangle2D16(int x1, int y1,
+void drawTriangle2D16bit(int x1, int y1,
   int x2, int y2,
   int x3, int y3,
   int color,
   UCHAR * vbuffer, int mempitch) {
-  // this function draws a triangle on the destination buffer
-  // it decomposes all triangles into a pair of flat top, flat bottom
 
   int temp_x, // used for sorting
   temp_y,
@@ -1296,7 +1224,6 @@ void drawTriangle2D16(int x1, int y1,
     y3 = y2;
     x2 = temp_x;
     y2 = temp_y;
-
   }
 
   // do trivial rejection tests for clipping
@@ -1307,19 +1234,82 @@ void drawTriangle2D16(int x1, int y1,
 
   // test if top of triangle is flat
   if (y1 == y2) {
-    drawTopTriangle16(x1, y1, x2, y2, x3, y3, color, vbuffer, mempitch);
+    drawFlatTopTriangle16bit(x1, y1, x2, y2, x3, y3, color, vbuffer, mempitch);
   } else if (y2 == y3) {
-    drawBottomTriangle16(x1, y1, x2, y2, x3, y3, color, vbuffer, mempitch);
+    drawFlatBottomTriangle16bit(x1, y1, x2, y2, x3, y3, color, vbuffer, mempitch);
   } else {
     // general triangle that's needs to be broken up along long edge
     new_x = x1 + (int)(0.5 + (float)(y2 - y1) * (float)(x3 - x1) / (float)(y3 - y1));
 
     // draw each sub-triangle
-    drawBottomTriangle16(x1, y1, new_x, y2, x2, y2, color, vbuffer, mempitch);
-    drawTopTriangle16(x2, y2, new_x, y2, x3, y3, color, vbuffer, mempitch);
+    drawFlatBottomTriangle16bit(x1, y1, new_x, y2, x2, y2, color, vbuffer, mempitch);
+    drawFlatTopTriangle16bit(x2, y2, new_x, y2, x3, y3, color, vbuffer, mempitch);
+  }
+}
 
+void drawTriangleFP2D(int x1, int y1,
+  int x2, int y2,
+  int x3, int y3,
+  int color,
+  UCHAR * vbuffer, int mempitch) {
+
+  int temp_x, // used for sorting
+  temp_y,
+  new_x;
+
+  // test for h lines and v lines
+  if ((x1 == x2 && x2 == x3) || (y1 == y2 && y2 == y3))
+    return;
+
+  // sort p1,p2,p3 in ascending y order
+  if (y2 < y1) {
+    temp_x = x2;
+    temp_y = y2;
+    x2 = x1;
+    y2 = y1;
+    x1 = temp_x;
+    y1 = temp_y;
   }
 
+  // now we know that p1 and p2 are in order
+  if (y3 < y1) {
+    temp_x = x3;
+    temp_y = y3;
+    x3 = x1;
+    y3 = y1;
+    x1 = temp_x;
+    y1 = temp_y;
+  }
+
+  // finally test y3 against y2
+  if (y3 < y2) {
+    temp_x = x3;
+    temp_y = y3;
+    x3 = x2;
+    y3 = y2;
+    x2 = temp_x;
+    y2 = temp_y;
+  }
+
+  // do trivial rejection tests for clipping
+  if (y3 < minClipY || y1 > maxClipY ||
+    (x1 < minClipX && x2 < minClipX && x3 < minClipX) ||
+    (x1 > maxClipX && x2 > maxClipX && x3 > maxClipX))
+    return;
+
+  // test if top of triangle is flat
+  if (y1 == y2) {
+    drawFlatTopTriangleFP(x1, y1, x2, y2, x3, y3, color, vbuffer, mempitch);
+  } else if (y2 == y3) {
+    drawFlatBottomTriangleFP(x1, y1, x2, y2, x3, y3, color, vbuffer, mempitch);
+  } else {
+    // general triangle that's needs to be broken up along long edge
+    new_x = x1 + (int)(0.5 + (float)(y2 - y1) * (float)(x3 - x1) / (float)(y3 - y1));
+
+    // draw each sub-triangle
+    drawFlatBottomTriangleFP(x1, y1, new_x, y2, x2, y2, color, vbuffer, mempitch);
+    drawFlatTopTriangleFP(x2, y2, new_x, y2, x3, y3, color, vbuffer, mempitch);
+  }
 }
 
 inline void drawQuadrilateralFP2D(int x0, int y0,
@@ -1328,24 +1318,21 @@ inline void drawQuadrilateralFP2D(int x0, int y0,
   int x3, int y3,
   int color,
   UCHAR * vbuffer, int mempitch) {
-  // this function draws a 2D quadrilateral
 
   // simply call the triangle function 2x, let it do all the work
   drawTriangleFP2D(x0, y0, x1, y1, x3, y3, color, vbuffer, mempitch);
   drawTriangleFP2D(x1, y1, x2, y2, x3, y3, color, vbuffer, mempitch);
-
 }
 
-void drawTopTriangleFP(int x1, int y1,
-  int x2, int y2,
-  int x3, int y3,
+void drawFlatTopTriangleFP(int xleft, int yleft,
+  int xright, int yright,
+  int xb, int yb,
   int color,
   UCHAR * vbuffer, int mempitch) {
-  // this function draws a triangle that has a flat top using fixed point math
 
   int dx_right, // the dx/dy ratio of the right edge of line
   dx_left, // the dx/dy ratio of the left edge of line
-  xs, xe, // the starting and ending points of the edges
+  xStart, xEnd, // the starting and ending points of the edges
   height; // the height of the triangle
 
   int temp_x, // used during sorting as temps
@@ -1356,69 +1343,68 @@ void drawTopTriangleFP(int x1, int y1,
   UCHAR * dest_addr;
 
   // test for degenerate
-  if (y1 == y3 || y2 == y3)
+  if (yleft == yb || yright == yb)
     return;
 
-  // test order of x1 and x2
-  if (x2 < x1) {
-    temp_x = x2;
-    x2 = x1;
-    x1 = temp_x;
+  // test order of xleft and xright
+  if (xright < xleft) {
+    temp_x = xright;
+    xright = xleft;
+    xleft = temp_x;
   }
 
   // compute delta's
-  height = y3 - y1;
+  height = yb - yleft;
 
-  dx_left = ((x3 - x1) << FIXP16_SHIFT) / height;
-  dx_right = ((x3 - x2) << FIXP16_SHIFT) / height;
+  dx_left = ((xb - xleft) << FIXP16_SHIFT) / height;
+  dx_right = ((xb - xright) << FIXP16_SHIFT) / height;
 
   // set starting points
-  xs = (x1 << FIXP16_SHIFT);
-  xe = (x2 << FIXP16_SHIFT);
+  xStart = (xleft << FIXP16_SHIFT);
+  xEnd = (xright << FIXP16_SHIFT);
 
   // perform y clipping
-  if (y1 < minClipY) {
-    // compute new xs and ys
-    xs = xs + dx_left * (-y1 + minClipY);
-    xe = xe + dx_right * (-y1 + minClipY);
+  if (yleft < minClipY) {
+    // compute new xStart and ys
+    xStart = xStart + dx_left * (-yleft + minClipY);
+    xEnd = xEnd + dx_right * (-yleft + minClipY);
 
-    // reset y1
-    y1 = minClipY;
-
+    // reset yleft
+    yleft = minClipY;
   }
 
-  if (y3 > maxClipY)
-    y3 = maxClipY;
+  if (yb > maxClipY)
+    yb = maxClipY;
 
   // compute starting address in video memory
-  dest_addr = vbuffer + y1 * mempitch;
+  dest_addr = vbuffer + yleft * mempitch;
 
   // test if x clipping is needed
-  if (x1 >= minClipX && x1 <= maxClipX &&
-    x2 >= minClipX && x2 <= maxClipX &&
-    x3 >= minClipX && x3 <= maxClipX) {
+  if (xleft >= minClipX && xleft <= maxClipX &&
+    xright >= minClipX && xright <= maxClipX &&
+    xb >= minClipX && xb <= maxClipX) {
     // draw the triangle
-    for (temp_y = y1; temp_y <= y3; temp_y++, dest_addr += mempitch) {
-      memset((UCHAR * ) dest_addr + ((xs + FIXP16_ROUND_UP) >> FIXP16_SHIFT),
-        color, (((xe - xs + FIXP16_ROUND_UP) >> FIXP16_SHIFT) + 1));
+    for (temp_y = yleft; temp_y <= yb; temp_y++, dest_addr += mempitch) {
+      memset((UCHAR * ) dest_addr + ((xStart + FIXP16_ROUND_UP) >> FIXP16_SHIFT),
+        color, (((xEnd - xStart + FIXP16_ROUND_UP) >> FIXP16_SHIFT) + 1));
 
       // adjust starting point and ending point
-      xs += dx_left;
-      xe += dx_right;
+      xStart += dx_left;
+      xEnd += dx_right;
     }
 
   } else {
     // clip x axis with slower version
 
     // draw the triangle
-    for (temp_y = y1; temp_y <= y3; temp_y++, dest_addr += mempitch) {
+    for (temp_y = yleft; temp_y <= yb; temp_y++, dest_addr += mempitch) {
       // do x clip
-      left = ((xs + FIXP16_ROUND_UP) >> 16);
-      right = ((xe + FIXP16_ROUND_UP) >> 16);
+      left = ((xStart + FIXP16_ROUND_UP) >> 16);
+      right = ((xEnd + FIXP16_ROUND_UP) >> 16);
 
       // adjust starting point and ending point
-      xs += dx_left;
-      xe += dx_right;
+      xStart += dx_left;
+      xEnd += dx_right;
 
       // clip line
       if (left < minClipX) {
@@ -1437,23 +1423,19 @@ void drawTopTriangleFP(int x1, int y1,
 
       memset((UCHAR * ) dest_addr + (unsigned int) left,
         color, (unsigned int)(right - left + 1));
-
     }
-
   }
 }
 
-void drawBottomTriangleFP(int x1, int y1,
-  int x2, int y2,
-  int x3, int y3,
+void drawFlatBottomTriangleFP(int xt, int yt,
+  int xleft, int yleft,
+  int xright, int yright,
   int color,
   UCHAR * vbuffer, int mempitch) {
 
-  // this function draws a triangle that has a flat bottom using fixed point math
-
   int dx_right, // the dx/dy ratio of the right edge of line
   dx_left, // the dx/dy ratio of the left edge of line
-  xs, xe, // the starting and ending points of the edges
+  xStart, xEnd, // the starting and ending points of the edges
   height; // the height of the triangle
 
   int temp_x, // used during sorting as temps
@@ -1463,71 +1445,67 @@ void drawBottomTriangleFP(int x1, int y1,
 
   UCHAR * dest_addr;
 
-  if (y1 == y2 || y1 == y3)
+  if (yt == yleft || yt == yright)
     return;
 
-  // test order of x1 and x2
-  if (x3 < x2) {
-    temp_x = x2;
-    x2 = x3;
-    x3 = temp_x;
-
+  // test order of xt and xleft
+  if (xright < xleft) {
+    temp_x = xleft;
+    xleft = xright;
+    xright = temp_x;
   }
 
   // compute delta's
-  height = y3 - y1;
+  height = yright - yt;
 
-  dx_left = ((x2 - x1) << FIXP16_SHIFT) / height;
-  dx_right = ((x3 - x1) << FIXP16_SHIFT) / height;
+  dx_left = ((xleft - xt) << FIXP16_SHIFT) / height;
+  dx_right = ((xright - xt) << FIXP16_SHIFT) / height;
 
   // set starting points
-  xs = (x1 << FIXP16_SHIFT);
-  xe = (x1 << FIXP16_SHIFT);
+  xStart = (xt << FIXP16_SHIFT);
+  xEnd = (xt << FIXP16_SHIFT);
 
   // perform y clipping
-  if (y1 < minClipY) {
-    // compute new xs and ys
-    xs = xs + dx_left * (-y1 + minClipY);
-    xe = xe + dx_right * (-y1 + minClipY);
+  if (yt < minClipY) {
+    // compute new xStart and ys
+    xStart = xStart + dx_left * (-yt + minClipY);
+    xEnd = xEnd + dx_right * (-yt + minClipY);
 
-    // reset y1
-    y1 = minClipY;
-
+    // reset yt
+    yt = minClipY;
   }
 
-  if (y3 > maxClipY)
-    y3 = maxClipY;
+  if (yright > maxClipY)
+    yright = maxClipY;
 
   // compute starting address in video memory
-  dest_addr = vbuffer + y1 * mempitch;
+  dest_addr = vbuffer + yt * mempitch;
 
   // test if x clipping is needed
-  if (x1 >= minClipX && x1 <= maxClipX &&
-    x2 >= minClipX && x2 <= maxClipX &&
-    x3 >= minClipX && x3 <= maxClipX) {
+  if (xt >= minClipX && xt <= maxClipX &&
+    xleft >= minClipX && xleft <= maxClipX &&
+    xright >= minClipX && xright <= maxClipX) {
     // draw the triangle
-    for (temp_y = y1; temp_y <= y3; temp_y++, dest_addr += mempitch) {
-      memset((UCHAR * ) dest_addr + ((xs + FIXP16_ROUND_UP) >> FIXP16_SHIFT),
-        color, (((xe - xs + FIXP16_ROUND_UP) >> FIXP16_SHIFT) + 1));
+    for (temp_y = yt; temp_y <= yright; temp_y++, dest_addr += mempitch) {
+      memset((UCHAR * ) dest_addr + ((xStart + FIXP16_ROUND_UP) >> FIXP16_SHIFT),
+        color, (((xEnd - xStart + FIXP16_ROUND_UP) >> FIXP16_SHIFT) + 1));
 
       // adjust starting point and ending point
-      xs += dx_left;
-      xe += dx_right;
-
+      xStart += dx_left;
+      xEnd += dx_right;
     }
-
   } else {
     // clip x axis with slower version
 
     // draw the triangle
-    for (temp_y = y1; temp_y <= y3; temp_y++, dest_addr += mempitch) {
+    for (temp_y = yt; temp_y <= yright; temp_y++, dest_addr += mempitch) {
       // do x clip
-      left = ((xs + FIXP16_ROUND_UP) >> FIXP16_SHIFT);
-      right = ((xe + FIXP16_ROUND_UP) >> FIXP16_SHIFT);
+      left = ((xStart + FIXP16_ROUND_UP) >> FIXP16_SHIFT);
+      right = ((xEnd + FIXP16_ROUND_UP) >> FIXP16_SHIFT);
 
       // adjust starting point and ending point
-      xs += dx_left;
-      xe += dx_right;
+      xStart += dx_left;
+      xEnd += dx_right;
 
       // clip line
       if (left < minClipX) {
@@ -1546,18 +1524,11 @@ void drawBottomTriangleFP(int x1, int y1,
 
       memset((UCHAR * ) dest_addr + left,
         color, (right - left + 1));
-
     }
-
   }
-
 }
 
-
-
 int translatePolygon2D(POLYGON2D_PTR poly, int dx, int dy) {
-  // this function translates the center of a polygon
-
   // test for valid pointer
   if (!poly)
     return (0);
@@ -1567,12 +1538,9 @@ int translatePolygon2D(POLYGON2D_PTR poly, int dx, int dy) {
   poly->y0 += dy;
 
   return (1);
-
 }
 
 int rotatePolygon2D(POLYGON2D_PTR poly, int theta) {
-  // this function rotates the local coordinates of the polygon
-
   // test for valid pointer
   if (!poly)
     return (0);
@@ -1594,16 +1562,12 @@ int rotatePolygon2D(POLYGON2D_PTR poly, int theta) {
     // store result back
     poly->vList[curr_vert].x = xr;
     poly->vList[curr_vert].y = yr;
-
   }
 
   return (1);
-
 }
 
 int scalePolygon2D(POLYGON2D_PTR poly, float sx, float sy) {
-  // this function scalesthe local coordinates of the polygon
-
   // test for valid pointer
   if (!poly)
     return (0);
@@ -1613,49 +1577,13 @@ int scalePolygon2D(POLYGON2D_PTR poly, float sx, float sy) {
     // scale and store result back
     poly->vList[curr_vert].x *= sx;
     poly->vList[curr_vert].y *= sy;
-
   }
 
   return (1);
-
 }
 
-int drawPolygon2D16(POLYGON2D_PTR poly, UCHAR * vbuffer, int lpitch) {
-  // this function draws a POLYGON2D based on
 
-  // test if the polygon is visible
-  if (poly->state) {
-    int index;
-    // loop thru and draw a line from vertices 1 to n
-    for (index = 0; index < poly->numVerts - 1; index++) {
-      // draw line from ith to ith+1 vertex
-      drawClipLine16bit(poly->vList[index].x + poly->x0,
-        poly->vList[index].y + poly->y0,
-        poly->vList[index + 1].x + poly->x0,
-        poly->vList[index + 1].y + poly->y0,
-        poly->color,
-        vbuffer, lpitch);
-
-    }
-
-    // now close up polygon
-    // draw line from last vertex to 0th
-    drawClipLine16bit(poly->vList[0].x + poly->x0,
-      poly->vList[0].y + poly->y0,
-      poly->vList[index].x + poly->x0,
-      poly->vList[index].y + poly->y0,
-      poly->color,
-      vbuffer, lpitch);
-
-    return (1);
-  } else
-    return (0);
-
-}
-
-int drawPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int lpitch) {
-  // this function draws a POLYGON2D based on
-
+int drawPolygon2D8bit(POLYGON2D_PTR poly, UCHAR * vbuffer, int lpitch) {
   // test if the polygon is visible
   if (poly->state) {
 
@@ -1669,7 +1597,6 @@ int drawPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int lpitch) {
         poly->vList[index + 1].y + poly->y0,
         poly->color,
         vbuffer, lpitch);
-
     }
 
     // now close up polygon
@@ -1684,7 +1611,35 @@ int drawPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int lpitch) {
     return (1);
   } else
     return (0);
+}
 
+int drawPolygon2D16bit(POLYGON2D_PTR poly, UCHAR *vbuffer, int lpitch) {
+  // test if the polygon is visible
+  if (poly->state) {
+    int index;
+    // loop thru and draw a line from vertices 1 to n
+    for (index = 0; index < poly->numVerts - 1; index++) {
+      // draw line from ith to ith+1 vertex
+      drawClipLine16bit(poly->vList[index].x + poly->x0,
+        poly->vList[index].y + poly->y0,
+        poly->vList[index + 1].x + poly->x0,
+        poly->vList[index + 1].y + poly->y0,
+        poly->color,
+        vbuffer, lpitch);
+    }
+
+    // now close up polygon
+    // draw line from last vertex to 0th
+    drawClipLine16bit(poly->vList[0].x + poly->x0,
+      poly->vList[0].y + poly->y0,
+      poly->vList[index].x + poly->x0,
+      poly->vList[index].y + poly->y0,
+      poly->color,
+      vbuffer, lpitch);
+
+    return (1);
+  } else
+    return (0);
 }
 
 // these are the matrix versions, note they are more inefficient for
@@ -1713,6 +1668,7 @@ int translatePolygon2DMatrix(POLYGON2D_PTR poly, int dx, int dy) {
     poly->x0,
     poly->y0
   };
+
   MATRIX1X2 p1 = {
     0,
     0
@@ -1726,12 +1682,9 @@ int translatePolygon2DMatrix(POLYGON2D_PTR poly, int dx, int dy) {
   poly->y0 = p1.M[1];
 
   return (1);
-
 }
 
 int rotatePolygon2DMatrix(POLYGON2D_PTR poly, int theta) {
-  // this function rotates the local coordinates of the polygon
-
   // test for valid pointer
   if (!poly)
     return (0);
@@ -1754,6 +1707,7 @@ int rotatePolygon2DMatrix(POLYGON2D_PTR poly, int theta) {
       poly->vList[curr_vert].x,
       poly->vList[curr_vert].y
     };
+
     MATRIX1X2 p1 = {
       0,
       0
@@ -1765,16 +1719,12 @@ int rotatePolygon2DMatrix(POLYGON2D_PTR poly, int theta) {
     // now copy the result back into vertex
     poly->vList[curr_vert].x = p1.M[0];
     poly->vList[curr_vert].y = p1.M[1];
-
   }
 
   return (1);
-
 }
 
 int scalePolygon2DMatrix(POLYGON2D_PTR poly, float sx, float sy) {
-  // this function scalesthe local coordinates of the polygon
-
   // test for valid pointer
   if (!poly)
     return (0);
@@ -1795,6 +1745,7 @@ int scalePolygon2DMatrix(POLYGON2D_PTR poly, float sx, float sy) {
       poly->vList[curr_vert].x,
       poly->vList[curr_vert].y
     };
+
     MATRIX1X2 p1 = {
       0,
       0
@@ -1806,16 +1757,12 @@ int scalePolygon2DMatrix(POLYGON2D_PTR poly, float sx, float sy) {
     // now copy the result back into vertex
     poly->vList[curr_vert].x = p1.M[0];
     poly->vList[curr_vert].y = p1.M[1];
-
   }
 
   return (1);
-
 }
 
 int Mat_Mul_3X3(MATRIX3X3_PTR ma, MATRIX3X3_PTR mb, MATRIX3X3_PTR mprod) {
-  // this function multiplies two matrices together and
-  // and stores the result
 
   for (int row = 0; row < 3; row++) {
     for (int col = 0; col < 3; col++) {
@@ -1831,19 +1778,13 @@ int Mat_Mul_3X3(MATRIX3X3_PTR ma, MATRIX3X3_PTR mb, MATRIX3X3_PTR mprod) {
 
       // insert resulting row,col element
       mprod->M[row][col] = sum;
-
     }
-
   }
 
   return (1);
-
 }
 
 int Mat_Mul_1X3_3X3(MATRIX1X3_PTR ma, MATRIX3X3_PTR mb, MATRIX1X3_PTR mprod) {
-  // this function multiplies a 1x3 matrix against a
-  // 3x3 matrix - ma*mb and stores the result
-
   for (int col = 0; col < 3; col++) {
     // compute dot product from row of ma
     // and column of mb
@@ -1857,11 +1798,9 @@ int Mat_Mul_1X3_3X3(MATRIX1X3_PTR ma, MATRIX3X3_PTR mb, MATRIX1X3_PTR mprod) {
 
     // insert resulting col element
     mprod->M[col] = sum;
-
   }
 
   return (1);
-
 }
 
 int Mat_Mul_1X2_3X2(MATRIX1X2_PTR ma, MATRIX3X2_PTR mb, MATRIX1X2_PTR mprod) {
@@ -1888,7 +1827,6 @@ int Mat_Mul_1X2_3X2(MATRIX1X2_PTR ma, MATRIX3X2_PTR mb, MATRIX1X2_PTR mprod) {
 
     // insert resulting col element
     mprod->M[col] = sum;
-
   }
 
   return (1);
@@ -1898,7 +1836,7 @@ inline int Mat_Init_3X2(MATRIX3X2_PTR ma,
   float m00, float m01,
   float m10, float m11,
   float m20, float m21) {
-  // this function fills a 3x2 matrix with the sent data in row major form
+  
   ma->M[0][0] = m00;
   ma->M[0][1] = m01;
   ma->M[1][0] = m10;
@@ -1909,8 +1847,7 @@ inline int Mat_Init_3X2(MATRIX3X2_PTR ma,
   return (1);
 }
 
-void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
-  // this function draws a general n sided polygon
+void drawFilledPolygon2D8bit(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
 
   int ydiff1, ydiff2, // difference between starting x and ending x
   xdiff1, xdiff2, // difference between starting y and ending y
@@ -1937,7 +1874,6 @@ void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
       firstvert = index;
       min_y = poly->vList[index].y;
     }
-
   }
 
   // finding starting and ending vertices of first two edges:
@@ -2024,7 +1960,6 @@ void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
             if (errorterm1 < xdiff1) { // if not more than XDIFF
               vbuffer[offset1] = (UCHAR) poly->color; // ...plot a pixel
             }
-
           }
 
           errorterm1 -= xdiff1; // if time to increment X, restore error term
@@ -2044,7 +1979,6 @@ void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
             if (errorterm2 < xdiff2) { // if not more than XDIFF
               vbuffer[offset2] = (UCHAR) poly->color; // ...plot a pixel
             }
-
           }
 
           errorterm2 -= xdiff2; // if time to increment X, restore error term
@@ -2067,9 +2001,7 @@ void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
           ystart1++;
           offset2 += mempitch; // advance edge 2 offset to next line
           ystart2++;
-
         }
-
       } else {
         // increment edge 1 on X and edge 2 on Y:
         count1 = xdiff1; // count for X increment on edge 1
@@ -2089,7 +2021,6 @@ void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
             if (errorterm1 < xdiff1) { // If not more than XDIFF
               vbuffer[offset1] = (UCHAR) poly->color; // ...plot a pixel
             }
-
           }
 
           errorterm1 -= xdiff1; // If time to increment X, restore error term
@@ -2124,7 +2055,6 @@ void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
           ystart1++;
           offset2 += mempitch; // advance edge 2 offset to next line
           ystart2++;
-
         }
       }
     } else {
@@ -2183,7 +2113,6 @@ void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
           ystart1++;
           offset2 += mempitch; // advance edge 2 offset to next line
           ystart2++;
-
         }
       } else {
         // increment edge 1 on Y and edge 2 on Y:
@@ -2233,11 +2162,8 @@ void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
           ystart1++;
           offset2 += mempitch; // advance edge 2 offset to next line
           ystart2++;
-
         }
-
       }
-
     }
 
     // another edge (at least) is complete. Start next edge, if any.
@@ -2267,7 +2193,7 @@ void drawFilledPolygon2D(POLYGON2D_PTR poly, UCHAR * vbuffer, int mempitch) {
   }
 }
 
-void drawFilledPolygon2D16(POLYGON2D_PTR poly, UCHAR * _vbuffer, int mempitch) {
+void drawFilledPolygon2D16bit(POLYGON2D_PTR poly, UCHAR * _vbuffer, int mempitch) {
   // this function draws a general n sided polygon
 
   int ydiff1, ydiff2, // difference between starting x and ending x
@@ -2301,7 +2227,6 @@ void drawFilledPolygon2D16(POLYGON2D_PTR poly, UCHAR * _vbuffer, int mempitch) {
       firstvert = index;
       min_y = poly->vList[index].y;
     }
-
   }
 
   // finding starting and ending vertices of first two edges:
@@ -2388,7 +2313,6 @@ void drawFilledPolygon2D16(POLYGON2D_PTR poly, UCHAR * _vbuffer, int mempitch) {
             if (errorterm1 < xdiff1) { // if not more than XDIFF
               vbuffer[offset1] = (USHORT) poly->color; // ...plot a pixel
             }
-
           }
 
           errorterm1 -= xdiff1; // if time to increment X, restore error term
@@ -2408,7 +2332,6 @@ void drawFilledPolygon2D16(POLYGON2D_PTR poly, UCHAR * _vbuffer, int mempitch) {
             if (errorterm2 < xdiff2) { // if not more than XDIFF
               vbuffer[offset2] = (USHORT) poly->color; // ...plot a pixel
             }
-
           }
 
           errorterm2 -= xdiff2; // if time to increment X, restore error term
@@ -2431,9 +2354,7 @@ void drawFilledPolygon2D16(POLYGON2D_PTR poly, UCHAR * _vbuffer, int mempitch) {
           ystart1++;
           offset2 += mempitch; // advance edge 2 offset to next line
           ystart2++;
-
         }
-
       } else {
         // increment edge 1 on X and edge 2 on Y:
         count1 = xdiff1; // count for X increment on edge 1
@@ -2453,7 +2374,6 @@ void drawFilledPolygon2D16(POLYGON2D_PTR poly, UCHAR * _vbuffer, int mempitch) {
             if (errorterm1 < xdiff1) { // If not more than XDIFF
               vbuffer[offset1] = (USHORT) poly->color; // ...plot a pixel
             }
-
           }
 
           errorterm1 -= xdiff1; // If time to increment X, restore error term
@@ -2488,7 +2408,6 @@ void drawFilledPolygon2D16(POLYGON2D_PTR poly, UCHAR * _vbuffer, int mempitch) {
           ystart1++;
           offset2 += mempitch; // advance edge 2 offset to next line
           ystart2++;
-
         }
       }
     } else {
@@ -2597,11 +2516,8 @@ void drawFilledPolygon2D16(POLYGON2D_PTR poly, UCHAR * _vbuffer, int mempitch) {
           ystart1++;
           offset2 += mempitch; // advance edge 2 offset to next line
           ystart2++;
-
         }
-
       }
-
     }
 
     // another edge (at least) is complete. Start next edge, if any.
@@ -2627,8 +2543,6 @@ void drawFilledPolygon2D16(POLYGON2D_PTR poly, UCHAR * _vbuffer, int mempitch) {
 
       xend2 = poly->vList[endvert2].x + poly->x0; // get x & y of new end vertex
       yend2 = poly->vList[endvert2].y + poly->y0;
-
     }
-
   }
 }
