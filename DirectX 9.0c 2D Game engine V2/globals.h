@@ -5,8 +5,8 @@
 // defines for windows interface
 #define WINDOW_CLASS_NAME "WIN3DCLASS" // class name
 #define WINDOW_TITLE "DirectX 9.0c 2D Game engine V2"
-#define WINDOW_WIDTH 1024 // size of window
-#define WINDOW_HEIGHT 768
+#define WINDOW_WIDTH 1280 // size of window
+#define WINDOW_HEIGHT 800
 
 #define WINDOW_BPP 16 // bitdepth of window (8,16,24 etc.)
 // note: if windowed and not
@@ -19,8 +19,8 @@
 
 // default screen values, these are all overriden by the 
 // call to DirectDrawInit()
-#define DEFAULT_SCREEN_WIDTH 1024
-#define DEFAULT_SCREEN_HEIGHT 768
+#define DEFAULT_SCREEN_WIDTH 1280
+#define DEFAULT_SCREEN_HEIGHT 800
 #define DEFAULT_SCREEN_BPP 8
 #define MAX_COLORS_PALETTE 256
 

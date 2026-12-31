@@ -1,5 +1,3 @@
-#include "main.h"
-
 #include "globals.h"
 #include "rasterisation.h"
 #include "util.h"

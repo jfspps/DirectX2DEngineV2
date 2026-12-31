@@ -1,5 +1,3 @@
-#include "main.h"
-
 #include "globals.h"
 
 int createBOB(BOB_PTR bob, // the bob to create

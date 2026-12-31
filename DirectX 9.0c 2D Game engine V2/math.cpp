@@ -1,5 +1,3 @@
-#include "main.h"
-
 #include "globals.h"
 
 int calcFastDistance2D(int x, int y) {

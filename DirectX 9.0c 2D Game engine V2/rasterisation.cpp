@@ -1,5 +1,3 @@
-#include "main.h"
-
 #include "rasterisation.h"
 
 inline void Mem_Set_WORD(void * dest, USHORT data, int count) {

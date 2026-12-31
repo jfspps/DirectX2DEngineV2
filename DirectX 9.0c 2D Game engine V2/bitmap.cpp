@@ -1,5 +1,3 @@
-#include "main.h"
-
 #include "globals.h"
 
 int createBitmap(BITMAP_IMAGE_PTR image, int x, int y, int width, int height, int bpp) {

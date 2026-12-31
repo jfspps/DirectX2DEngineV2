@@ -1,5 +1,3 @@
-#include "main.h"
-
 #include "globals.h"
 
 int drawTextGDI(char * text, int x, int y, COLORREF color, LPDIRECTDRAWSURFACE7 lpdds) {

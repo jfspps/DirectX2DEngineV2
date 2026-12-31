@@ -1,5 +1,3 @@
-#include "main.h"
-
 #include "globals.h"
 
 DWORD getClock(void) {
